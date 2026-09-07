@@ -1,0 +1,22 @@
+{
+  "name": "Dual EPYC",
+  "description": "Dual-socket EPYC 7713 (Milan) workstation with 512GB RAM and 2x Tesla V100 for ML compute. Corrected revision of the single-socket GPU-EPYC build.",
+  "source_file": "Dual EPYC.txt",
+  "items": [
+    {"part_id": "epyc-7713", "qty": 2},
+    {"part_id": "mobo-h11dsi", "qty": 1},
+    {"part_id": "ram-ddr4-3200-32gb", "qty": 16, "note": "16x32GB = 512GB total"},
+    {"part_id": "cooler-arctic-4u-m", "qty": 2},
+    {"part_id": "psu-coolermaster-vplat-1600", "qty": 1},
+    {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},
+    {"part_id": "hdd-hgst-4tb-hus724040ala640", "qty": 1},
+    {"part_id": "case-enthoo-pro2-server", "qty": 1},
+    {"part_id": "fan-arctic-p12-pro", "qty": 1},
+    {"part_id": "fan-arctic-p14-pro-5pack", "qty": 1},
+    {"part_id": "wifi-gigabyte-gc-wifi7", "qty": 1},
+    {"part_id": "gpu-display-quadro-p1000", "qty": 1},
+    {"part_id": "gpu-compute-tesla-v100-16gb", "qty": 2},
+    {"part_id": "adapter-cpu8pin-to-dual-pcie8pin", "qty": 2},
+    {"part_id": "riser-pcie-8x-20cm", "qty": 0, "note": "optional, priced at $8 each if used"}
+  ]
+}

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "epyc-7713",
+    "category": "cpu",
+    "name": "AMD EPYC 7713",
+    "specs": "64C/128T, Zen 3 Milan, 225W TDP, 288MB L3",
+    "notes": "Corrects an earlier BOM that listed a nonexistent '7743' and mislabeled the Rome-era 7742 as 225W Milan.",
+    "offers": [
+      {"price_usd": 460, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=AMD+EPYC+7713"}
+    ]
+  },
+  {
+    "id": "epyc-7742",
+    "category": "cpu",
+    "name": "AMD EPYC 7742",
+    "specs": "64C/128T, Zen 2 Rome, 225W TDP, 256MB L3",
+    "notes": "Used in the single-socket GPU-EPYC build; superseded by the 7713 in the dual-socket revision.",
+    "offers": [
+      {"price_usd": 549, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/YPD5Hu"}
+    ]
+  },
+  {
+    "id": "mobo-h11dsi",
+    "category": "motherboard",
+    "name": "Supermicro H11DSI",
+    "specs": "Dual-socket SP3, EPYC 7002 (Rome) + 7003 (Milan with BIOS 2.0+/AGESA 1.2.0.), SSI-EEB/E-ATX",
+    "notes": null,
+    "offers": [
+      {"price_usd": 560, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=H11DSI", "spec_sheet": "https://www.supermicro.com/en/products/motherboard/h11dsi"}
+    ]
+  },
+  {
+    "id": "mobo-romed8-2t",
+    "category": "motherboard",
+    "name": "ASRock Rack ROMED8-2T/BCM",
+    "specs": "Single-socket SP3 (LGA-4094), AMD EPYC 7003, DDR4, ATX",
+    "notes": null,
+    "offers": [
+      {"price_usd": 750, "condition": "new", "source": "walmart", "url": "https://www.walmart.com/ip/ASRock-MB-ROMED82T-BCM-Socket-SP3-LGA4094-AMD-EPYC7003-DDR4-ATX-Brown-Box/1713926636"}
+    ]
+  },
+  {
+    "id": "ram-ddr4-3200-32gb",
+    "category": "ram",
+    "name": "32GB DDR4-3200 PC4-25600 RDIMM ECC Registered",
+    "specs": "Per-stick; used in a 16x kit for 512GB total",
+    "notes": "Replaces an earlier DDR4-2666 kit quoted at ~$2,241 (4-10x overpriced); DDR4-3200 needed for full EPYC memory bandwidth.",
+    "offers": [
+      {"price_usd": 15, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 22},
+      {"price_usd": 30, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 38}
+    ]
+  },
+  {
+    "id": "ram-ddr4-2133-256gb-kit",
+    "category": "ram",
+    "name": "256GB Kit (8x32GB) DDR4-2133 PC4-17000R RDIMM ECC Registered",
+    "specs": "2Rx4, 1.2V, 288-pin, dual-rank x4 server kit",
+    "notes": "Used in the single-socket GPU-EPYC build; slower bandwidth than the DDR4-3200 kit used in the dual-socket revision.",
+    "offers": [
+      {"price_usd": 981.32, "condition": "new", "source": "atechmemory", "url": "https://atechmemory.com/collections/ddr4-memory-ram/products/256gb-8x32gb-ddr4-2133-rdimm-pc4-17000r-dual-rank-x4-server-kit"}
+    ]
+  },
+  {
+    "id": "cooler-arctic-4u-m",
+    "category": "cooling",
+    "name": "ARCTIC Freezer 4U-M",
+    "specs": "SP3 CPU cooler, rated ~225W (fits EPYC 7713/7742; for 280W parts like 7763/7773X use Noctua NH-U12S SP3 instead)",
+    "notes": null,
+    "offers": [
+      {"price_usd": 53, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M"},
+      {"price_usd": 55, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/13C-000P-000Y3?item=9SIA2W0KM50412"}
+    ]
+  },
+  {
+    "id": "psu-coolermaster-vplat-1600",
+    "category": "psu",
+    "name": "Cooler Master V Platinum 1600 V2",
+    "specs": "ATX 3.1, dual 12V-2x6 600W, includes PCIe cables",
+    "notes": null,
+    "offers": [
+      {"price_usd": 236, "condition": "new", "source": "coolermaster/newegg", "url": "https://www.coolermaster.com/en-global/products/v-platinum-1600-v2.html", "alt_url": "https://www.newegg.com/cooler-master-atx-12v-ver-3-1-1600-w-80-plus-platinum-certified-power-supply-black-mpz-g002-afap-bus/p/N82E16817171240"}
+    ]
+  },
+  {
+    "id": "psu-dell-1100w-l1100e",
+    "category": "psu",
+    "name": "Dell 1100W 80 Plus Platinum Server Power Supply L1100E-S1 0CMPGM (lot of 2)",
+    "specs": "Server PSU, requires breakout board to run standalone",
+    "notes": "Used in the 6x-V100 GPU-EPYC build; needs breakout-board adapters (see psu-breakout-hkcy).",
+    "offers": [
+      {"price_usd": 40, "condition": "used", "source": "ebay", "url": "https://ebay.io/m/dci3zq", "unit": "lot of 2"}
+    ]
+  },
+  {
+    "id": "psu-breakout-hkcy",
+    "category": "psu-accessory",
+    "name": "HKCY PW-001 1200W Server PSU Breakout Board Adapter, 17 ports ATX 6-pin",
+    "specs": "For DPS-800GB/1200FB/1200QB-style server PSUs",
+    "notes": null,
+    "offers": [
+      {"price_usd": 20, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/0ZF-010R-00149"}
+    ]
+  },
+  {
+    "id": "ssd-pny-cs2150-1tb",
+    "category": "ssd",
+    "name": "PNY CS2150 1TB M.2 NVMe",
+    "specs": "PCIe 5.0 x4 Gen5 (Phison PS5031-E31T, ~10,200MB/s read); H11DSI/ROMED8-2T M.2 slots are Gen4 x4, so it runs at Gen4 speeds",
+    "notes": null,
+    "offers": [
+      {"price_usd": 100, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/pny-1tb-cs2150-nvme-2-0/p/N82E16820177169", "price_high_usd": 175},
+      {"price_usd": 150, "condition": "new", "source": "staples", "url": "https://www.staples.com/pny-cs2150-1tb-m-2-internal-solid-state-drive-m280cs2150-1tb-tb/product_24646379"}
+    ]
+  },
+  {
+    "id": "hdd-hgst-4tb-hus724040ala640",
+    "category": "hdd",
+    "name": "HGST Hitachi 4TB HUS724040ALA640 0F19459",
+    "specs": "7.2K RPM, SATA, 3.5\"",
+    "notes": "Used enterprise drives typically run $25-40; check SMART/power-on hours before buying.",
+    "offers": [
+      {"price_usd": 35, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=HUS724040ALA640"},
+      {"price_usd": 80, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/LoheFW"}
+    ]
+  },
+  {
+    "id": "case-enthoo-pro2-server",
+    "category": "case",
+    "name": "Phanteks Enthoo Pro 2 Server Edition",
+    "specs": "Fits SSI-EEB/E-ATX (H11DSI), 11 PCIe slots, supports >400mm GPU length",
+    "notes": null,
+    "offers": [
+      {"price_usd": 180, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=Phanteks+Enthoo+Pro+2+Server+Edition"}
+    ]
+  },
+  {
+    "id": "fan-arctic-p12-pro",
+    "category": "fan",
+    "name": "ARCTIC P12 Pro PST",
+    "specs": "120mm PWM, 400-3000 RPM, PST daisy-chain",
+    "notes": null,
+    "offers": [
+      {"price_usd": 10, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P12-Pro-PST-CO-dp-B0DJDCBCC2/dp/B0DJDCBCC2/", "price_high_usd": 13}
+    ]
+  },
+  {
+    "id": "fan-arctic-p14-pro-5pack",
+    "category": "fan",
+    "name": "ARCTIC P14 Pro PST, 5-Pack",
+    "specs": "140mm PWM, 400-2500 RPM, PST Y-cable splitter, 0 RPM below 5% PWM, fluid dynamic bearing",
+    "notes": "$22.29 is well under the typical $44-75 range for this pack; verify listing before buying.",
+    "offers": [
+      {"price_usd": 22.29, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P14-Pro-PST-Pack/dp/B0DPX94PSL/"}
+    ]
+  },
+  {
+    "id": "wifi-gigabyte-gc-wifi7",
+    "category": "wifi",
+    "name": "Gigabyte GC-WIFI7",
+    "specs": "WiFi 7 Tri-Band QAM/PCIe expansion card, Intel BE200 chipset, iwlwifi OK on kernel 6.6+",
+    "notes": null,
+    "offers": [
+      {"price_usd": 50, "condition": "new", "source": "microcenter", "url": "https://www.microcenter.com/product/693116/GC-WIFI7_WiFi_7_Tri-Band_QAM-PCIe_Expansion_Card"}
+    ]
+  },
+  {
+    "id": "gpu-display-quadro-p1000",
+    "category": "gpu-display",
+    "name": "Nvidia Quadro P1000 4GB",
+    "specs": "Display-only professional card, fits an x8 slot",
+    "notes": "Replaces a rejected RTX 4060 consumer GPU as the display adapter; alternative is the H11DSI's onboard BMC VGA (headless).",
+    "offers": [
+      {"price_usd": 40, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Quadro+P1000", "price_high_usd": 60}
+    ]
+  },
+  {
+    "id": "gpu-rtx-4060",
+    "category": "gpu-display",
+    "name": "MSI GeForce RTX 4060 8GB GDDR6 VENTUS 2X BLACK OC",
+    "specs": "Consumer display GPU",
+    "notes": "Rejected in the dual-socket revision in favor of the Quadro P1000 (consumer GPUs rejected for this build).",
+    "offers": [
+      {"price_usd": 250, "condition": "new", "source": "ebay", "url": "https://ebay.us/m/3zeV59"}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-v100-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla V100 16GB PCIe",
+    "specs": "1:2 FP64 (7.8 TFLOPS) + tensor cores; Volta dropped in CUDA 13, so requires CUDA 12.x",
+    "notes": null,
+    "offers": [
+      {"price_usd": 320, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+16GB+PCIe", "price_high_usd": 420, "spec_sheet": "https://en.wikipedia.org/wiki/Nvidia_Volta"},
+      {"price_usd": 285, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/dhbTw6"}
+    ]
+  },
+  {
+    "id": "adapter-cpu8pin-to-dual-pcie8pin",
+    "category": "power-cable",
+    "name": "CPU 8-Pin Male to Dual PCIe 8-Pin Female Adapter, 4in (2-pack)",
+    "specs": "10cm, rated 600W; correct adapter for Tesla V100 (CPU-style 8-pin EPS input)",
+    "notes": null,
+    "offers": [
+      {"price_usd": 13, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/COMeap-2-Pack-Graphics-030-0571-000-Adapter/dp/B07M9X68DS", "unit": "2-pack"}
+    ]
+  },
+  {
+    "id": "riser-pcie-8x-20cm",
+    "category": "riser",
+    "name": "chenyang PCIe 8x-to-8x Male/Female Riser Cable, 20cm",
+    "specs": "Runs at x8 in an x16 slot, no power passthrough",
+    "notes": "Optional; used for layout flexibility.",
+    "offers": [
+      {"price_usd": 8, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/Express-Female-Extender-Ribbon-Flexible/dp/B08PFJ9FZN"}
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "GPU EPYC",
+  "description": "Single-socket EPYC 7742 (Rome) build with 256GB RAM and 6x Tesla V100 for GPU compute. Earlier/alternate design superseded in part by the Dual EPYC revision (fixed part numbers, faster RAM, non-consumer display GPU).",
+  "source_file": "GPU EPYC",
+  "items": [
+    {"part_id": "epyc-7742", "qty": 1},
+    {"part_id": "mobo-romed8-2t", "qty": 1},
+    {"part_id": "ram-ddr4-2133-256gb-kit", "qty": 1},
+    {"part_id": "cooler-arctic-4u-m", "qty": 1},
+    {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},
+    {"part_id": "hdd-hgst-4tb-hus724040ala640", "qty": 1},
+    {"part_id": "gpu-rtx-4060", "qty": 1},
+    {"part_id": "gpu-compute-tesla-v100-16gb", "qty": 6},
+    {"part_id": "adapter-cpu8pin-to-dual-pcie8pin", "qty": 6},
+    {"part_id": "riser-pcie-8x-20cm", "qty": 6},
+    {"part_id": "psu-dell-1100w-l1100e", "qty": 1, "note": "lot of 2 PSUs"},
+    {"part_id": "psu-breakout-hkcy", "qty": 2}
+  ]
+}
