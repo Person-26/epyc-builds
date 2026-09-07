@@ -17,6 +17,7 @@
     {"part_id": "gpu-display-quadro-p1000", "qty": 1},
     {"part_id": "gpu-compute-tesla-v100-16gb", "qty": 2},
     {"part_id": "adapter-cpu8pin-to-dual-pcie8pin", "qty": 2},
-    {"part_id": "riser-pcie-8x-20cm", "qty": 0, "note": "optional, priced at $8 each if used"}
+    {"part_id": "riser-pcie-8x-20cm", "qty": 0, "note": "optional, priced at $8 each if used"},
+    {"part_id": "thermal-paste-noctua-nt-h2", "qty": 2, "note": "one tube per socket"}
   ]
 }

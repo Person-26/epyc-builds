@@ -213,5 +213,126 @@
     "offers": [
       {"price_usd": 8, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/Express-Female-Extender-Ribbon-Flexible/dp/B08PFJ9FZN"}
     ]
+  },
+  {
+    "id": "epyc-7763",
+    "category": "cpu",
+    "name": "AMD EPYC 7763",
+    "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost",
+    "notes": "Higher-clock alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead.",
+    "offers": [
+      {"price_usd": 1200, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/389078806417", "price_high_usd": 1340}
+    ]
+  },
+  {
+    "id": "epyc-7452",
+    "category": "cpu",
+    "name": "AMD EPYC 7452",
+    "specs": "32C/64T, Zen 2 Rome, ~155-180W TDP, 2.35GHz base/3.35GHz boost",
+    "notes": "Cheaper, lower-core alternative in the same Rome generation as the 7742. Well within the ARCTIC 4U-M's 225W rating.",
+    "offers": [
+      {"price_usd": 92, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/335304691563", "price_high_usd": 120}
+    ]
+  },
+  {
+    "id": "epyc-7443",
+    "category": "cpu",
+    "name": "AMD EPYC 7443",
+    "specs": "24C/48T, Zen 3 Milan, 200W TDP, 2.85GHz base",
+    "notes": "Fewer cores than the 7713 but higher clocks; newer Milan generation. Fits the ARCTIC 4U-M's 225W rating.",
+    "offers": [
+      {"price_usd": 268, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/175317002791", "price_high_usd": 269}
+    ]
+  },
+  {
+    "id": "ram-ddr4-2933-32gb",
+    "category": "ram",
+    "name": "32GB DDR4-2933 RDIMM ECC (2Rx4, PC4-23400)",
+    "specs": "Per-stick; mid price/speed point between the DDR4-2133 kit and the DDR4-3200 sticks",
+    "notes": "EPYC 7002/7003 + H11DSI/ROMED8-2T both support up to 3200, so this runs downclocked; cheaper than 3200 sticks.",
+    "offers": [
+      {"price_usd": 60, "condition": "used", "source": "ebay/amazon", "url": "https://www.amazon.com/NEMIX-DDR4-2933-PC4-23400-Registered-Memory/dp/B07TYG7NTY", "price_high_usd": 180}
+    ]
+  },
+  {
+    "id": "cooler-noctua-nh-u12s-sp3",
+    "category": "cooling",
+    "name": "Noctua NH-U12S TR4-SP3",
+    "specs": "SP3-socket 120mm cooler, premium-grade, rated for higher-TDP EPYC/Threadripper (e.g. 280W parts like the 7763/7773X)",
+    "notes": "Correct SKU is the TR4-SP3 variant, not the DX-3647 (that one is for Intel LGA3647) — do not order the wrong one.",
+    "offers": [
+      {"price_usd": 80, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/noctua-nh-u12s-tr4-sp3-premium-grade-120mm-cpu-cooler-for-amd-tr4-sp3/p/13C-0005-00141", "price_high_usd": 90}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-v100-32gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla V100 32GB PCIe",
+    "specs": "Volta, 1:2 FP64, double the VRAM of the 16GB model; requires CUDA 12.x (Volta dropped in CUDA 13)",
+    "notes": null,
+    "offers": [
+      {"price_usd": 618, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/itm/402792832940", "price_high_usd": 719}
+    ]
+  },
+  {
+    "id": "gpu-compute-rtx-3090",
+    "category": "gpu-compute",
+    "name": "Nvidia RTX 3090 24GB",
+    "specs": "Consumer Ampere, GDDR6X, no ECC, no NVLink/SXM compute features",
+    "notes": "As of Sept 2026 the used RTX 3090 market price ($1,050-1,680) is HIGHER than a used Tesla V100 32GB ($618-719) despite being consumer-grade and lacking ECC/passive rackmount cooling — the 'cheaper consumer GPU' assumption does not currently hold; V100 32GB is the better $/GB and $/compute-class choice right now.",
+    "offers": [
+      {"price_usd": 1050, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3090-24gb", "price_high_usd": 1680}
+    ]
+  },
+  {
+    "id": "psu-evga-supernova-1600-p2",
+    "category": "psu",
+    "name": "EVGA SuperNOVA 1600 P2/P+, 1600W 80+ Platinum, fully modular",
+    "specs": "Single-unit alternative to the dual Dell 1100W setup (2200W combined)",
+    "notes": "Check total system draw before downsizing: 6x V100 @ ~250W = 1500W alone, plus CPU/mobo/drives, may be marginal for the 6-GPU GPU-EPYC build. The dual-Dell-1100W setup has more headroom.",
+    "offers": [
+      {"price_usd": 270, "condition": "open-box", "source": "newegg", "url": "https://www.newegg.com/evga-atx12v-eps12v-1600-w-80-plus-platinum-certified-power-supply-220-p2-1600-x1/p/N82E16817438037R"},
+      {"price_usd": 350, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/evga-supernova-1600-p-atx12v-eps12v-1600-w-80-plus-platinum-certified-power-supply-220-pp-1600-x1/p/N82E16817438232"}
+    ]
+  },
+  {
+    "id": "case-openframe-6gpu-mining",
+    "category": "case",
+    "name": "Open-air 6-GPU mining rig frame",
+    "specs": "Steel/aluminum frame, ATX/mATX motherboard support, holds 6 GPUs vertically via risers, dual PSU mounting, stackable",
+    "notes": "Fallback for the GPU-EPYC build if the Phanteks Enthoo Pro 2 can't physically clear 6x full-length V100 cards; requires 5 more riser cables (1 already in DB) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
+    "offers": [
+      {"price_usd": 40, "condition": "new", "source": "ebay/amazon", "url": "https://www.ebay.com/p/25004560574", "price_high_usd": 90}
+    ]
+  },
+  {
+    "id": "nic-intel-x540-t2",
+    "category": "network",
+    "name": "Intel X540-T2",
+    "specs": "Dual-port RJ-45, 10GBase-T, PCIe x8",
+    "notes": "Confirm a free x8/x4 slot remains after populating GPU slots, especially on the 6-GPU GPU-EPYC build.",
+    "offers": [
+      {"price_usd": 70, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/157549322772"}
+    ]
+  },
+  {
+    "id": "thermal-paste-noctua-nt-h2",
+    "category": "thermal-paste",
+    "name": "Noctua NT-H2, 3.5g tube",
+    "specs": "Pro-grade thermal compound, includes cleaning wipes",
+    "notes": "Works with both the ARCTIC 4U-M and Noctua NH-U12S SP3 coolers.",
+    "offers": [
+      {"price_usd": 13, "condition": "new", "source": "newegg/amazon", "url": "https://www.newegg.com/noctua-nt-h2/p/2MB-0026-00005", "price_high_usd": 15}
+    ]
+  },
+  {
+    "id": "cable-molex-to-sata-power",
+    "category": "power-cable",
+    "name": "Molex-to-SATA power splitter/adapter cable (3-pack)",
+    "specs": "Fallback SATA power source for the HDD if the PSU breakout board doesn't already include one",
+    "notes": "The HKCY-style Dell PSU breakout board typically includes a SATA-to-Molex cable in the box already — confirm before buying this separately.",
+    "offers": [
+      {"price_usd": 6, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/Cable-Matters-3-Pack-Y-Cable-Adapter/dp/B00VJ9V8NY", "price_high_usd": 10}
+    ]
   }
 ]

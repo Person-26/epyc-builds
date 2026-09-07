@@ -18,6 +18,17 @@ python3 scripts/price_build.py builds/gpu-epyc.json
 ## Builds
 
 - **dual-epyc** — dual-socket EPYC 7713 (Milan), 512GB DDR4-3200, 2x Tesla V100. Corrected revision of `gpu-epyc` (fixed nonexistent part numbers, faster RAM, non-consumer display GPU).
-- **gpu-epyc** — single-socket EPYC 7742 (Rome), 256GB DDR4-2133, 6x Tesla V100. Earlier design, several choices later revised in `dual-epyc`.
+- **gpu-epyc** — single-socket EPYC 7742 (Rome), 256GB DDR4-2133, 6x Tesla V100. Earlier design, several choices later revised in `dual-epyc`. Now also includes a case/fans/NIC/thermal paste (previously missing) — the Phanteks case fits this ATX build too, but verify 6x full-length V100 clearance before buying; `case-openframe-6gpu-mining` is the fallback.
+
+### Alternative parts on hand (not wired into either build by default)
+
+- **CPU**: `epyc-7763` (280W, higher clock — needs `cooler-noctua-nh-u12s-sp3`), `epyc-7452` / `epyc-7443` (cheaper, lower-core)
+- **RAM**: `ram-ddr4-2933-32gb` (mid price/speed point)
+- **Cooling**: `cooler-noctua-nh-u12s-sp3` (required for 280W CPUs like the 7763/7773X)
+- **Compute GPU**: `gpu-compute-tesla-v100-32gb` (2x VRAM), `gpu-compute-rtx-3090` (consumer — currently priced *above* used V100 32GB as of Sept 2026, so it's not actually the cheaper option right now)
+- **PSU**: `psu-evga-supernova-1600-p2` (single 1600W unit vs. the dual Dell 1100W setup — check total draw before swapping in for the 6-GPU build)
+- **Network**: `nic-intel-x540-t2` (10GbE, dual RJ-45)
+- **Thermal paste**: `thermal-paste-noctua-nt-h2`
+- **Cabling**: `cable-molex-to-sata-power` (fallback if a PSU breakout board doesn't already include a SATA power cable)
 
 Adding a new build: create `builds/<name>.json` referencing existing `part_id`s (add new parts to `data/parts.json` first if needed), then price it with the script.
