@@ -1,6 +1,7 @@
 {
   "name": "GPU EPYC",
   "description": "Single-socket EPYC 7742 (Rome) build with 256GB RAM and 6x Tesla V100 for GPU compute. Earlier/alternate design superseded in part by the Dual EPYC revision (fixed part numbers, faster RAM, non-consumer display GPU).",
+  "intent": "Dedicated multi-GPU node for ML training/inference throughput. GPU count and VRAM capacity are the primary targets; CPU and RAM exist only to keep the GPUs fed (data loading/orchestration), not as a workload target in their own right.",
   "source_file": "GPU EPYC",
   "items": [
     {"part_id": "epyc-7742", "qty": 1},

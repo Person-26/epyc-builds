@@ -1,6 +1,7 @@
 {
   "name": "Dual EPYC",
   "description": "Dual-socket EPYC 7713 (Milan) workstation with 512GB RAM and 2x Tesla V100 for ML compute. Corrected revision of the single-socket GPU-EPYC build.",
+  "intent": "General-purpose CPU + large-memory workstation for heavy multi-threaded workloads (simulation, compilation, large in-memory datasets/VMs) with secondary GPU-accelerated ML fine-tuning/inference. Core count and RAM capacity are the primary targets; GPU compute is supporting, not the main workload.",
   "source_file": "Dual EPYC.txt",
   "items": [
     {"part_id": "epyc-7713", "qty": 2},

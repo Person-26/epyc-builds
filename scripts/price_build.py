@@ -23,7 +23,10 @@ def main():
     with open(sys.argv[1]) as f:
         build = json.load(f)
 
-    print(f"{build['name']}: {build['description']}\n")
+    print(f"{build['name']}: {build['description']}")
+    if "intent" in build:
+        print(f"Intent: {build['intent']}")
+    print()
     total = 0.0
     for item in build["items"]:
         part = parts[item["part_id"]]
