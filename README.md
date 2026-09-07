@@ -30,5 +30,7 @@ python3 scripts/price_build.py builds/gpu-epyc.json
 - **Network**: `nic-intel-x540-t2` (10GbE, dual RJ-45)
 - **Thermal paste**: `thermal-paste-noctua-nt-h2`
 - **Cabling**: `cable-molex-to-sata-power` (fallback if a PSU breakout board doesn't already include a SATA power cable)
+- **More Tesla GPUs**: `gpu-compute-tesla-p100-16gb` (cheap FP64), `gpu-compute-tesla-t4-16gb` (low-power inference), `gpu-compute-tesla-a100-40gb` / `-80gb` (current-gen), `gpu-compute-tesla-h100-pcie` (premium; PCIe SKU only — SXM5 needs an HGX/DGX baseboard), `gpu-compute-tesla-k80-24gb` (listed for reference only — Kepler is dropped from CUDA 12, not recommended)
+- **AMD Instinct (HPC) GPUs**: `gpu-compute-amd-mi50-32gb`, `gpu-compute-amd-mi100-32gb`, `gpu-compute-amd-mi210-64gb` — standard PCIe cards, drop into the H11DSI/ROMED8-2T like the Tesla cards, but run **ROCm, not CUDA** (separate driver/container stack from the Nvidia cards). `gpu-compute-amd-mi250x-oam` and `gpu-compute-amd-mi300x-oam` use the `gpu-compute-oam` category and are **not compatible with either build** — they require an OAM baseboard/UBB server chassis, not a PCIe slot; kept for reference only.
 
 Adding a new build: create `builds/<name>.json` referencing existing `part_id`s (add new parts to `data/parts.json` first if needed), then price it with the script.

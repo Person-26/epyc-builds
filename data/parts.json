@@ -334,5 +334,117 @@
     "offers": [
       {"price_usd": 6, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/Cable-Matters-3-Pack-Y-Cable-Adapter/dp/B00VJ9V8NY", "price_high_usd": 10}
     ]
+  },
+  {
+    "id": "gpu-compute-tesla-p100-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla P100 16GB PCIe",
+    "specs": "Pascal, HBM2 @ ~732GB/s, FP64 ~4.7 TFLOPS (1:2 ratio with FP32, strong for the price), FP32 ~9.3 TFLOPS, no tensor cores, 250W, passive dual-slot PCIe",
+    "notes": "EOL (2016) but Pascal is not yet dropped from CUDA 12.x; cheapest FP64-capable option here after the AMD MI50.",
+    "offers": [
+      {"price_usd": 80, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+p100+16gb", "price_high_usd": 150}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-t4-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla T4 16GB PCIe",
+    "specs": "Turing, GDDR6 @ 320GB/s, FP32 ~8.1 TFLOPS, FP16 tensor ~65 TFLOPS, INT8 ~130 TOPS, FP64 very weak (~0.25 TFLOPS), 70W single-slot low-profile, no external power connector",
+    "notes": "Inference-focused, not for FP64/HPC work; very low power and dense, fully supported on CUDA 12.x.",
+    "offers": [
+      {"price_usd": 425, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+t4+16gb", "price_high_usd": 700}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-a100-40gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla A100 40GB PCIe",
+    "specs": "Ampere, HBM2 @ ~1.6TB/s, FP64 ~9.7 TFLOPS (19.5 w/ tensor), FP32 ~19.5 TFLOPS, TF32 ~156 TFLOPS, 250W dual-slot PCIe",
+    "notes": "Current-gen datacenter workhorse; mostly EOL new stock, superseded by the 80GB variant and H100.",
+    "offers": [
+      {"price_usd": 5000, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+a100+40gb", "price_high_usd": 8000}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-a100-80gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla A100 80GB PCIe",
+    "specs": "Ampere, HBM2e @ ~1.94-2.0TB/s, same compute as the 40GB variant (FP64 ~9.7/19.5 TFLOPS w/ tensor, FP32 ~19.5 TFLOPS) but double memory/bandwidth, 300W dual-slot PCIe",
+    "notes": "Top recommended current-gen datacenter option if budget allows over the 40GB variant.",
+    "offers": [
+      {"price_usd": 8000, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+a100+80gb", "price_high_usd": 13000},
+      {"price_usd": 9500, "condition": "new", "source": "reseller (e.g. Advantech)", "url": "https://www.advantech.com", "price_high_usd": 15000}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-k80-24gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla K80 24GB PCIe",
+    "specs": "Kepler, dual-GK210 die presented as two separate 12GB GPUs (not a unified 24GB device), FP64 ~2.9 TFLOPS combined, FP32 ~8.7 TFLOPS combined, 300W dual-slot passive PCIe",
+    "notes": "NOT RECOMMENDED: Kepler is dropped entirely from CUDA 12 driver support, incompatible with this project's CUDA 12.x baseline used for the V100s. Listed for completeness only, at $60-100 used.",
+    "offers": [
+      {"price_usd": 60, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+k80+24gb", "price_high_usd": 100}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-h100-pcie",
+    "category": "gpu-compute",
+    "name": "Nvidia H100 80GB PCIe",
+    "specs": "Hopper, HBM3 @ ~3.35TB/s, FP64 ~26-34 TFLOPS, FP32 ~60+ TFLOPS, tensor (FP16/TF32) hundreds to 1000+ TFLOPS, 300-350W dual-slot PCIe",
+    "notes": "Premium 'if budget allows' option; only the PCIe SKU fits a standard EPYC tower. The SXM5 variant (~700W, ~$35k-40k+) requires an HGX/DGX baseboard and is NOT compatible with this build.",
+    "offers": [
+      {"price_usd": 12000, "condition": "used", "source": "reseller (e.g. ITCreations, WiredZone)", "url": "https://www.itcreations.com", "price_high_usd": 22000},
+      {"price_usd": 25000, "condition": "new", "source": "reseller", "url": "https://www.wiredzone.com", "price_high_usd": 33000}
+    ]
+  },
+  {
+    "id": "gpu-compute-amd-mi50-32gb",
+    "category": "gpu-compute",
+    "name": "AMD Instinct MI50 32GB",
+    "specs": "Vega 20 (GCN 5.1), HBM2 @ 1024GB/s, FP64 ~6.7 TFLOPS, FP32 ~13.1 TFLOPS (strong 1:2 FP64:FP32 ratio), 300W, standard PCIe 4.0 x16 dual-slot",
+    "notes": "Best $/TFLOPS-FP64 in the whole database. Plugs directly into standard EPYC PCIe motherboards (H11DSI/ROMED8-2T). Uses ROCm, not CUDA; ROCm support for Vega/GFX906 is reduced/community-maintained in newer releases, so pin an older ROCm version.",
+    "offers": [
+      {"price_usd": 270, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi50+32gb", "price_high_usd": 380}
+    ]
+  },
+  {
+    "id": "gpu-compute-amd-mi100-32gb",
+    "category": "gpu-compute",
+    "name": "AMD Instinct MI100 32GB",
+    "specs": "CDNA1 (Arcturus), 7nm, HBM2 @ 1229GB/s, FP64 ~11.5 TFLOPS, strong matrix/tensor throughput, ~300W, standard PCIe 4.0 x16 dual-slot",
+    "notes": "Standard PCIe, fits a normal EPYC tower. ROCm, not CUDA; CDNA1 is officially supported on current ROCm releases (better supported than MI50). Good mid-tier HPC/FP64 pick.",
+    "offers": [
+      {"price_usd": 1170, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1180}
+    ]
+  },
+  {
+    "id": "gpu-compute-amd-mi210-64gb",
+    "category": "gpu-compute",
+    "name": "AMD Instinct MI210 64GB",
+    "specs": "CDNA2 (Aldebaran), 6nm, HBM2e @ 1638GB/s, FP64 matrix ~45.3 TFLOPS (best FP64 PCIe card in this database), 300W, standard PCIe 4.0 x16 dual-slot, single 8-pin power",
+    "notes": "Best AMD PCIe option for a standard-tower FP64/HPC build; well supported on current ROCm 6.x. The direct PCIe-compatible AMD counterpart to the Tesla V100s. Uses ROCm, not CUDA — needs its own driver/container stack, cannot share a CUDA-based environment.",
+    "offers": [
+      {"price_usd": 3900, "condition": "new/used", "source": "CDW/SHI/ServerMonkey (new), ebay (used)", "url": "https://www.cdw.com/product/amd-instinct-mi210-accelerator-graphic-card/7643515", "price_high_usd": 4600}
+    ]
+  },
+  {
+    "id": "gpu-compute-amd-mi250x-oam",
+    "category": "gpu-compute-oam",
+    "name": "AMD Instinct MI250X (OAM)",
+    "specs": "CDNA2 (Aldebaran, dual-GCD), HBM2e, 128GB total (2x64GB per GCD), 3.2TB/s, FP64 vector ~47.9 TFLOPS / up to ~95.7 TFLOPS matrix, ~500-560W",
+    "notes": "NOT COMPATIBLE with either build in this database. OAM (OCP Accelerator Module) form factor only — requires a dedicated OAM baseboard/socketed server chassis with proprietary power and cooling, not a PCIe card and will not fit the H11DSI or ROMED8-2T. Listed for reference only.",
+    "offers": [
+      {"price_usd": 8000, "condition": "new/used", "source": "specialty reseller (e.g. ITCreations, SabrePC)", "url": "https://www.itcreations.com/amd-gpu/amd-instinct-mi250x", "price_high_usd": 12000}
+    ]
+  },
+  {
+    "id": "gpu-compute-amd-mi300x-oam",
+    "category": "gpu-compute-oam",
+    "name": "AMD Instinct MI300X (OAM)",
+    "specs": "CDNA3, HBM3, 192GB, 5.3TB/s (up to 10.3TB/s per platform config), very high matrix/tensor throughput, 750W",
+    "notes": "NOT COMPATIBLE with either build in this database. OAM-only, deployed via 8-OAM UBB (Universal Baseboard) platforms; PCIe Gen5 is used only for host interconnect, not as a plug-in slot. Listed for reference only.",
+    "offers": [
+      {"price_usd": 15000, "condition": "new", "source": "AMD/reseller (e.g. InterPro Micro)", "url": "https://www.interpromicro.com/product/39955-amd-instinct-mi300x-192gb-8-oam-ubb", "price_high_usd": 18000}
+    ]
   }
 ]
