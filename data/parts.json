@@ -3,10 +3,10 @@
     "id": "epyc-7713",
     "category": "cpu",
     "name": "AMD EPYC 7713",
-    "specs": "64C/128T, Zen 3 Milan, 225W TDP, 288MB L3",
-    "notes": "Corrects an earlier BOM that listed a nonexistent '7743' and mislabeled the Rome-era 7742 as 225W Milan.",
+    "specs": "64C/128T, Zen 3 Milan, base 2.0GHz/boost 3.675GHz, 225W TDP, 256MB L3 (not 288MB - that figure conflated L3+L2)",
+    "notes": "Corrects an earlier BOM that listed a nonexistent '7743' and mislabeled the Rome-era 7742 as 225W Milan. PRICE CORRECTED (was $460, a stale/wrong figure - multiple independent eBay searches in Sept 2026 found no working units near that price): genuine tray/locked units run $850-1350, unlocked/boxed units up to $1800.",
     "offers": [
-      {"price_usd": 460, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=AMD+EPYC+7713"}
+      {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=AMD+EPYC+7713", "price_high_usd": 1350}
     ]
   },
   {
@@ -24,17 +24,17 @@
     "category": "motherboard",
     "name": "Supermicro H11DSI",
     "specs": "Dual-socket SP3, EPYC 7002 (Rome) + 7003 (Milan with BIOS 2.0+/AGESA 1.2.0.), SSI-EEB/E-ATX",
-    "notes": null,
+    "notes": "Price nudged up after verification ($560 was at the optimistic/low end; typical listings run $600-700).",
     "offers": [
-      {"price_usd": 560, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=H11DSI", "spec_sheet": "https://www.supermicro.com/en/products/motherboard/h11dsi"}
+      {"price_usd": 600, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=H11DSI", "spec_sheet": "https://www.supermicro.com/en/products/motherboard/h11dsi", "price_high_usd": 700}
     ]
   },
   {
     "id": "mobo-romed8-2t",
     "category": "motherboard",
     "name": "ASRock Rack ROMED8-2T/BCM",
-    "specs": "Single-socket SP3 (LGA-4094), AMD EPYC 7003, DDR4, ATX",
-    "notes": null,
+    "specs": "Single-socket SP3 (LGA-4094), AMD EPYC 7002 (Rome, from launch) + 7003 (Milan, via BIOS update), DDR4, ATX",
+    "notes": "Compatibility confirmed via ServeTheHome's review and manufacturer listings: supports EPYC 7002 (up to 225W) at launch, with 7003 support added later - so the 7742/7452 (both 7002-series) paired with this board elsewhere in the database are confirmed compatible, despite some retailer listings only mentioning '7003' in the title.",
     "offers": [
       {"price_usd": 750, "condition": "new", "source": "walmart", "url": "https://www.walmart.com/ip/ASRock-MB-ROMED82T-BCM-Socket-SP3-LGA4094-AMD-EPYC7003-DDR4-ATX-Brown-Box/1713926636"}
     ]
@@ -44,10 +44,9 @@
     "category": "ram",
     "name": "32GB DDR4-3200 PC4-25600 RDIMM ECC Registered",
     "specs": "Per-stick; used in a 16x kit for 512GB total",
-    "notes": "Replaces an earlier DDR4-2666 kit quoted at ~$2,241 (4-10x overpriced); DDR4-3200 needed for full EPYC memory bandwidth.",
+    "notes": "Replaces an earlier DDR4-2666 kit quoted at ~$2,241 (4-10x overpriced); DDR4-3200 needed for full EPYC memory bandwidth. PRICE CORRECTED (was $15-38, understated 5-8x): triangulated across SK Hynix/Samsung/HPE listings, real range is $125-320 per stick.",
     "offers": [
-      {"price_usd": 15, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 22},
-      {"price_usd": 30, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 38}
+      {"price_usd": 125, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 320}
     ]
   },
   {
@@ -55,9 +54,9 @@
     "category": "ram",
     "name": "256GB Kit (8x32GB) DDR4-2133 PC4-17000R RDIMM ECC Registered",
     "specs": "2Rx4, 1.2V, 288-pin, dual-rank x4 server kit",
-    "notes": "Used in the single-socket GPU-EPYC build; slower bandwidth than the DDR4-3200 kit used in the dual-socket revision.",
+    "notes": "PRICE VERIFIED ACCURATE (not an outlier - confirmed by piecemeal 8-stick math from independent used listings, which land in the same band). Live atechmemory price has drifted up to $1187.40 as of Sept 2026. IMPORTANT: after the DDR4-3200 stick price correction above, 8x DDR4-3200 sticks (~$1000-2560) is NO LONGER clearly cheaper than this kit - it may now cost the same or more. Re-check both before assuming the faster RAM is the better deal.",
     "offers": [
-      {"price_usd": 981.32, "condition": "new", "source": "atechmemory", "url": "https://atechmemory.com/collections/ddr4-memory-ram/products/256gb-8x32gb-ddr4-2133-rdimm-pc4-17000r-dual-rank-x4-server-kit"}
+      {"price_usd": 981.32, "condition": "new", "source": "atechmemory", "url": "https://atechmemory.com/collections/ddr4-memory-ram/products/256gb-8x32gb-ddr4-2133-rdimm-pc4-17000r-dual-rank-x4-server-kit", "price_high_usd": 1187.40}
     ]
   },
   {
@@ -65,10 +64,9 @@
     "category": "cooling",
     "name": "ARCTIC Freezer 4U-M",
     "specs": "SP3 CPU cooler, rated ~225W (fits EPYC 7713/7742; for 280W parts like 7763/7773X use Noctua NH-U12S SP3 instead)",
-    "notes": null,
+    "notes": "Price nudged up after verification ($53-55 was stale; Phoronix/AVADirect/Walmart/HSSL all currently show $60-75).",
     "offers": [
-      {"price_usd": 53, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M"},
-      {"price_usd": 55, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/13C-000P-000Y3?item=9SIA2W0KM50412"}
+      {"price_usd": 60, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M", "price_high_usd": 75}
     ]
   },
   {
@@ -76,9 +74,9 @@
     "category": "psu",
     "name": "Cooler Master V Platinum 1600 V2",
     "specs": "ATX 3.1, dual 12V-2x6 600W, includes PCIe cables",
-    "notes": null,
+    "notes": "PRICE CORRECTED (was $236, ~24% too low - Hardware Busters and Pangoly both independently price this at ~$309-310; no sale/bundle listing found near $236).",
     "offers": [
-      {"price_usd": 236, "condition": "new", "source": "coolermaster/newegg", "url": "https://www.coolermaster.com/en-global/products/v-platinum-1600-v2.html", "alt_url": "https://www.newegg.com/cooler-master-atx-12v-ver-3-1-1600-w-80-plus-platinum-certified-power-supply-black-mpz-g002-afap-bus/p/N82E16817171240"}
+      {"price_usd": 300, "condition": "new", "source": "coolermaster/newegg", "url": "https://www.coolermaster.com/en-global/products/v-platinum-1600-v2.html", "alt_url": "https://www.newegg.com/cooler-master-atx-12v-ver-3-1-1600-w-80-plus-platinum-certified-power-supply-black-mpz-g002-afap-bus/p/N82E16817171240", "price_high_usd": 310}
     ]
   },
   {
@@ -96,7 +94,7 @@
     "category": "psu-accessory",
     "name": "HKCY PW-001 1200W Server PSU Breakout Board Adapter, 17 ports ATX 6-pin",
     "specs": "For DPS-800GB/1200FB/1200QB-style server PSUs",
-    "notes": null,
+    "notes": "LOW CONFIDENCE: could not independently re-triangulate this exact SKU with 2+ direct sightings this round; $20 sits within the generic breakout-board market band ($10-38) but isn't firmly confirmed. Verify against a live listing before purchase.",
     "offers": [
       {"price_usd": 20, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/0ZF-010R-00149"}
     ]
@@ -106,10 +104,9 @@
     "category": "ssd",
     "name": "PNY CS2150 1TB M.2 NVMe",
     "specs": "PCIe 5.0 x4 Gen5 (Phison PS5031-E31T, ~10,200MB/s read); H11DSI/ROMED8-2T M.2 slots are Gen4 x4, so it runs at Gen4 speeds",
-    "notes": null,
+    "notes": "PRICE TIGHTENED: the PNY CS2150 is a current (2024/2025) PCIe Gen5 drive; Amazon/Newegg/B&H/Walmart all converge near $99-105 for 1TB. The earlier $150-175 upper bound wasn't supported by any current listing for this exact drive - likely a different/older SKU or 2TB variant.",
     "offers": [
-      {"price_usd": 100, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/pny-1tb-cs2150-nvme-2-0/p/N82E16820177169", "price_high_usd": 175},
-      {"price_usd": 150, "condition": "new", "source": "staples", "url": "https://www.staples.com/pny-cs2150-1tb-m-2-internal-solid-state-drive-m280cs2150-1tb-tb/product_24646379"}
+      {"price_usd": 99, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/pny-1tb-cs2150-nvme-2-0/p/N82E16820177169", "price_high_usd": 105}
     ]
   },
   {
@@ -128,9 +125,9 @@
     "category": "case",
     "name": "Phanteks Enthoo Pro 2 Server Edition",
     "specs": "Fits SSI-EEB/E-ATX (H11DSI), 11 PCIe slots, supports >400mm GPU length",
-    "notes": null,
+    "notes": "PRICE TIGHTENED: official Phanteks store shows $179.99 (closed-panel) / $189.99 (tempered glass); the earlier $230 upper bound was a marked-up reseller listing, not representative.",
     "offers": [
-      {"price_usd": 180, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=Phanteks+Enthoo+Pro+2+Server+Edition"}
+      {"price_usd": 180, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=Phanteks+Enthoo+Pro+2+Server+Edition", "price_high_usd": 200}
     ]
   },
   {
@@ -168,7 +165,7 @@
     "category": "gpu-display",
     "name": "Nvidia Quadro P1000 4GB",
     "specs": "Display-only professional card, fits an x8 slot",
-    "notes": "Replaces a rejected RTX 4060 consumer GPU as the display adapter; alternative is the H11DSI's onboard BMC VGA (headless).",
+    "notes": "Replaces a rejected RTX 4060 consumer GPU as the display adapter; alternative is the H11DSI's onboard BMC VGA (headless). LOW CONFIDENCE: exact current price wasn't cleanly re-triangulated this round (search snippets didn't surface clean sold-listing prices); $40-60 is consistent with known market history but not freshly confirmed.",
     "offers": [
       {"price_usd": 40, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Quadro+P1000", "price_high_usd": 60}
     ]
@@ -187,11 +184,10 @@
     "id": "gpu-compute-tesla-v100-16gb",
     "category": "gpu-compute",
     "name": "Nvidia Tesla V100 16GB PCIe",
-    "specs": "1:2 FP64 (7.8 TFLOPS) + tensor cores; Volta dropped in CUDA 13, so requires CUDA 12.x",
-    "notes": null,
+    "specs": "1:2 FP64 (~7-7.8 TFLOPS) + tensor cores; Volta dropped in CUDA 13, so requires CUDA 12.x",
+    "notes": "PRICE CORRECTED (was $320-420, now too high): live eBay listings and the gpupoet aggregator (93 listings) cluster $230-390 - the market has softened.",
     "offers": [
-      {"price_usd": 320, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+16GB+PCIe", "price_high_usd": 420, "spec_sheet": "https://en.wikipedia.org/wiki/Nvidia_Volta"},
-      {"price_usd": 285, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/dhbTw6"}
+      {"price_usd": 230, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+16GB+PCIe", "price_high_usd": 390, "spec_sheet": "https://en.wikipedia.org/wiki/Nvidia_Volta"}
     ]
   },
   {
@@ -218,28 +214,28 @@
     "id": "epyc-7763",
     "category": "cpu",
     "name": "AMD EPYC 7763",
-    "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost",
-    "notes": "Higher-clock alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead.",
+    "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost, 256MB L3",
+    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1000, logically pricier than the 7713 since it's the top Milan bin. Rebrand/unlocked-firmware variants (7J13/7C13/7Y83) run $1050-1800+ but are a distinct SKU category, not a plain 7763.",
     "offers": [
-      {"price_usd": 450, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 950}
+      {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 1500}
     ]
   },
   {
     "id": "epyc-7452",
     "category": "cpu",
     "name": "AMD EPYC 7452",
-    "specs": "32C/64T, Zen 2 Rome, ~155-180W TDP, 2.35GHz base/3.35GHz boost",
-    "notes": "Cheaper, lower-core alternative in the same Rome generation as the 7742. Well within the ARCTIC 4U-M's 225W rating.",
+    "specs": "32C/64T, Zen 2 Rome, ~155-180W TDP, 2.35GHz base/3.35GHz boost, 128MB L3",
+    "notes": "Cheaper, lower-core alternative in the same Rome generation as the 7742. Well within the ARCTIC 4U-M's 225W rating. IMPORTANT COMPATIBILITY FLAG: the $92-120 price is for Dell-locked (OEM vendor-locked) units only, which will NOT boot in a generic motherboard like the H11DSI/ROMED8-2T used in this database. For a usable, unlocked chip, budget $145-440 instead.",
     "offers": [
-      {"price_usd": 92, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/335304691563", "price_high_usd": 120}
+      {"price_usd": 145, "condition": "used, unlocked", "source": "ebay", "url": "https://www.ebay.com/itm/335304691563", "price_high_usd": 440}
     ]
   },
   {
     "id": "epyc-7443",
     "category": "cpu",
     "name": "AMD EPYC 7443",
-    "specs": "24C/48T, Zen 3 Milan, 200W TDP, 2.85GHz base",
-    "notes": "Fewer cores than the 7713 but higher clocks; newer Milan generation. Fits the ARCTIC 4U-M's 225W rating.",
+    "specs": "24C/48T, Zen 3 Milan, 200W TDP, 2.85GHz base/~4.0GHz boost, 128MB L3",
+    "notes": "Fewer cores than the 7713 but higher clocks; newer Milan generation. Fits the ARCTIC 4U-M's 225W rating. Price verified accurate ($255-290 confirmed across multiple listings).",
     "offers": [
       {"price_usd": 268, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/175317002791", "price_high_usd": 269}
     ]
@@ -249,9 +245,9 @@
     "category": "ram",
     "name": "32GB DDR4-2933 RDIMM ECC (2Rx4, PC4-23400)",
     "specs": "Per-stick; mid price/speed point between the DDR4-2133 kit and the DDR4-3200 sticks",
-    "notes": "EPYC 7002/7003 + H11DSI/ROMED8-2T both support up to 3200, so this runs downclocked; cheaper than 3200 sticks.",
+    "notes": "EPYC 7002/7003 + H11DSI/ROMED8-2T both support up to 3200, so this runs downclocked. PRICE CORRECTED (was $60-180, floor unsupported by any current listing found): genuine 2Rx4 PC4-23400 sticks (Dell/HPE-branded) run $180-270; nothing under ~$150-180 turned up in fresh searches.",
     "offers": [
-      {"price_usd": 60, "condition": "used", "source": "ebay/amazon", "url": "https://www.amazon.com/NEMIX-DDR4-2933-PC4-23400-Registered-Memory/dp/B07TYG7NTY", "price_high_usd": 180}
+      {"price_usd": 180, "condition": "used", "source": "ebay/amazon", "url": "https://www.amazon.com/NEMIX-DDR4-2933-PC4-23400-Registered-Memory/dp/B07TYG7NTY", "price_high_usd": 270}
     ]
   },
   {
@@ -310,7 +306,7 @@
     "category": "network",
     "name": "Intel X540-T2",
     "specs": "Dual-port RJ-45, 10GBase-T, PCIe x8",
-    "notes": "Confirm a free x8/x4 slot remains after populating GPU slots, especially on the 6-GPU GPU-EPYC build.",
+    "notes": "Confirm a free x8/x4 slot remains after populating GPU slots, especially on the 6-GPU GPU-EPYC build. $70 matches third-party clone/compatible cards using the same Intel X540 chipset (NICGIGA, 10Gtek); a genuine Intel-branded unit runs closer to $75-80 and is increasingly NOS/scarce.",
     "offers": [
       {"price_usd": 70, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/157549322772"}
     ]
@@ -340,9 +336,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla P100 16GB PCIe",
     "specs": "Pascal, HBM2 @ ~732GB/s, FP64 ~4.7 TFLOPS (1:2 ratio with FP32, strong for the price), FP32 ~9.3 TFLOPS, no tensor cores, 250W, passive dual-slot PCIe",
-    "notes": "EOL (2016) but Pascal is not yet dropped from CUDA 12.x; cheapest FP64-capable option here after the AMD MI50.",
+    "notes": "EOL (2016) but Pascal is not yet dropped from CUDA 12.x. Price widened after verification: well-worn/bare units run $80-150, tested units run up to $220-295.",
     "offers": [
-      {"price_usd": 80, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+p100+16gb", "price_high_usd": 150}
+      {"price_usd": 80, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+p100+16gb", "price_high_usd": 220}
     ]
   },
   {
@@ -360,9 +356,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla K80 24GB PCIe",
     "specs": "Kepler, dual-GK210 die presented as two separate 12GB GPUs (not a unified 24GB device), FP64 ~2.9 TFLOPS combined, FP32 ~8.7 TFLOPS combined, 300W dual-slot passive PCIe",
-    "notes": "NOT RECOMMENDED: Kepler is dropped entirely from CUDA 12 driver support, incompatible with this project's CUDA 12.x baseline used for the V100s. Listed for completeness only, at $60-100 used.",
+    "notes": "NOT RECOMMENDED: Kepler is dropped entirely from CUDA 12 driver support, incompatible with this project's CUDA 12.x baseline used for the V100s. Listed for completeness only; price confirmed accurate.",
     "offers": [
-      {"price_usd": 60, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+k80+24gb", "price_high_usd": 100}
+      {"price_usd": 60, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+k80+24gb", "price_high_usd": 110}
     ]
   },
   {
@@ -370,9 +366,9 @@
     "category": "gpu-compute",
     "name": "AMD Instinct MI50 32GB",
     "specs": "Vega 20 (GCN 5.1), HBM2 @ 1024GB/s, FP64 ~6.7 TFLOPS, FP32 ~13.1 TFLOPS (strong 1:2 FP64:FP32 ratio), 300W, standard PCIe 4.0 x16 dual-slot",
-    "notes": "Best $/TFLOPS-FP64 in the whole database. Plugs directly into standard EPYC PCIe motherboards (H11DSI/ROMED8-2T). Uses ROCm, not CUDA; ROCm support for Vega/GFX906 is reduced/community-maintained in newer releases, so pin an older ROCm version.",
+    "notes": "PRICE CORRECTED (was $270-380, understated - fresh eBay listings triangulate to $540-660). Plugs directly into standard EPYC PCIe motherboards (H11DSI/ROMED8-2T). Uses ROCm, not CUDA; ROCm support for Vega/GFX906 is reduced/community-maintained in newer releases, so pin an older ROCm version. No longer the clear best $/TFLOPS-FP64 pick at this corrected price - re-compare against V100 16GB and P100.",
     "offers": [
-      {"price_usd": 270, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi50+32gb", "price_high_usd": 380}
+      {"price_usd": 540, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi50+32gb", "price_high_usd": 660}
     ]
   },
   {
@@ -380,9 +376,9 @@
     "category": "gpu-compute",
     "name": "AMD Instinct MI100 32GB",
     "specs": "CDNA1 (Arcturus), 7nm, HBM2 @ 1229GB/s, FP64 ~11.5 TFLOPS, strong matrix/tensor throughput, ~300W, standard PCIe 4.0 x16 dual-slot",
-    "notes": "Standard PCIe, fits a normal EPYC tower. ROCm, not CUDA; CDNA1 is officially supported on current ROCm releases (better supported than MI50). Good mid-tier HPC/FP64 pick.",
+    "notes": "Standard PCIe, fits a normal EPYC tower. ROCm, not CUDA; CDNA1 is officially supported on current ROCm releases (better supported than MI50). Good mid-tier HPC/FP64 pick. PRICE WIDENED: the original $1170-1180 was a suspiciously narrow band (likely a single listing); GPUDojo aggregator confirms used from $999, new from $1330.",
     "offers": [
-      {"price_usd": 1170, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1180}
+      {"price_usd": 999, "condition": "used", "source": "ebay/gpudojo", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1330}
     ]
   }
 ]

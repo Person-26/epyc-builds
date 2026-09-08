@@ -4,6 +4,8 @@ A parts database and build configurations for EPYC-based workstation builds, rep
 
 Scope: used/workstation-tier parts only, sized for a total build cost of roughly $10k or less. Datacenter-class accelerators (Nvidia A100/H100, AMD Instinct MI210/MI250X/MI300X) were considered and excluded — they're new-market enterprise gear priced from ~$4k to $33k+ per card, well outside a personal workstation budget.
 
+**Pricing methodology note (Sept 2026):** an early single-listing price for the EPYC 7763 was off by ~2.6x, which prompted a full multi-source verification pass across every part in the database. Several other entries turned out to be wrong in both directions — some understated (DDR4-3200 RAM was $15-38/stick vs. a real $125-320; EPYC 7713 was $460 vs. a real $850-1350; AMD MI50 was $270-380 vs. a real $540-660), some overstated (Tesla V100 16GB was $320-420 vs. a real $230-390; the Cooler Master PSU was $236 vs. a real ~$300-310). All `offers` prices now reflect the corrected, multi-source-triangulated figures, both build totals shifted materially as a result (see Builds below), and single-listing prices are treated as unreliable going forward. See `notes` on individual parts for what changed and why.
+
 ## Structure
 
 - `data/parts.json` — the part database. Each part has an `id`, `category`, `specs`, `notes` (corrections/context carried over from the original notes), and one or more `offers` (price, condition, source, URL).
@@ -21,20 +23,20 @@ python3 scripts/price_build.py builds/gpu-epyc.json
 
 Each build now carries an `intent` field (its target workload) alongside `description`; `price_build.py` prints both. Cost-effectiveness is judged against each build's own intent, not against the other build.
 
-- **dual-epyc** ($3,191.29) — dual-socket EPYC 7713 (Milan), 512GB DDR4-3200, 2x Tesla V100. Intent: maximize CPU compute value for heavy multi-threaded workloads, with GPU as a secondary role. RAM is already the cheapest $/GB option in the database. The CPU is intentionally kept at the 7713 rather than downsized to the cheaper-$/core 7452: since the intent is CPU compute value, total cores at fixed socket count is what matters, and going wider to chase a better $/core figure would add board/chassis/PSU/networking cost per extra node that a per-core dollar figure ignores.
-- **gpu-epyc** ($3,821.29, revised from $5,139.61) — single-socket EPYC 7452 (Rome), 256GB DDR4-3200, 6x Tesla V100. Intent: maximize GPU throughput/VRAM; CPU and RAM only need to keep the GPUs fed. Revised from the original 7742+DDR4-2133 configuration: RAM swapped to DDR4-3200 sticks ($0.47/GB vs $3.83/GB for the old kit, same 256GB capacity, faster) and CPU downsized from the 7742 (64c/128t, $8.58/core) to the 7452 (32c/64t, $2.88/core) since neither RAM speed nor CPU core count bottlenecks GPU throughput here. Also gained a case/fans/NIC/thermal paste it was originally missing — the Phanteks case fits this ATX build too, but verify 6x full-length V100 clearance before buying; `case-openframe-6gpu-mining` is the fallback.
+- **dual-epyc** ($5,668.29, up from $3,191.29 after price corrections) — dual-socket EPYC 7713 (Milan), 512GB DDR4-3200, 2x Tesla V100. Intent: maximize CPU compute value for heavy multi-threaded workloads, with GPU as a secondary role. The CPU is kept at the 7713 rather than the cheaper-$/core 7452 not because of a vague "infra cost" hand-wave, but because the H11DSI is fixed at 2 sockets: 2x7452 caps out at 64 total cores no matter how cheap it is per-core, while 2x7713 gives 128 — matching 128 cores with 7452-class chips would require an entire second board/case/PSU. Since the intent is to maximize total compute on this fixed platform, capacity wins over $/core here.
+- **gpu-epyc** ($4,220.29, down from $5,139.61 originally, up slightly from a $3,821.29 intermediate revision after price corrections) — single-socket EPYC 7452 (Rome, must be an **unlocked** unit — the cheap $92-120 Dell-locked units won't boot on this generic board), 256GB DDR4-3200, 6x Tesla V100. Intent: maximize GPU throughput/VRAM; CPU and RAM only need to keep the GPUs fed. CPU downsized from the 7742 since 32 cores is plenty to feed 6 GPUs. The RAM swap (DDR4-2133 kit → DDR4-3200 sticks) that looked like a clear win before price correction is now roughly cost-neutral at best-case pricing ($1000 vs. $981.32) — kept for the free speed bump, but the DDR4-2133 kit is the safer known-quantity price if sourcing 8 matched DDR4-3200 sticks near their low end proves difficult.
 
 ### Alternative parts on hand (not wired into either build by default)
 
-- **CPU**: `epyc-7763` (280W, higher clock — needs `cooler-noctua-nh-u12s-sp3`), `epyc-7452` / `epyc-7443` (cheaper, lower-core)
-- **RAM**: `ram-ddr4-2933-32gb` (mid price/speed point)
+- **CPU**: `epyc-7763` (280W, higher clock, $850-1500 — needs `cooler-noctua-nh-u12s-sp3`), `epyc-7452` ($145-440, unlocked units only) / `epyc-7443` ($255-290, cheaper, lower-core)
+- **RAM**: `ram-ddr4-2933-32gb` ($180-270/stick, mid price/speed point)
 - **Cooling**: `cooler-noctua-nh-u12s-sp3` (required for 280W CPUs like the 7763/7773X)
-- **Compute GPU**: `gpu-compute-tesla-v100-32gb` (2x VRAM), `gpu-compute-rtx-3090` (consumer — currently priced *above* used V100 32GB as of Sept 2026, so it's not actually the cheaper option right now)
+- **Compute GPU**: `gpu-compute-tesla-v100-32gb` (2x VRAM, $618-719), `gpu-compute-rtx-3090` (consumer, $1050-1680 — confirmed still priced *above* used V100 32GB as of Sept 2026, so it's not actually the cheaper option)
 - **PSU**: `psu-evga-supernova-1600-p2` (single 1600W unit vs. the dual Dell 1100W setup — check total draw before swapping in for the 6-GPU build)
-- **Network**: `nic-intel-x540-t2` (10GbE, dual RJ-45)
+- **Network**: `nic-intel-x540-t2` (10GbE, dual RJ-45, $70 for clone/compatible cards, ~$75-80 for genuine Intel)
 - **Thermal paste**: `thermal-paste-noctua-nt-h2`
 - **Cabling**: `cable-molex-to-sata-power` (fallback if a PSU breakout board doesn't already include a SATA power cable)
-- **More Tesla GPUs**: `gpu-compute-tesla-p100-16gb` (cheap FP64, ~$80-150 used), `gpu-compute-tesla-t4-16gb` (low-power inference, ~$425-700 used), `gpu-compute-tesla-k80-24gb` (very cheap, ~$60-100 used, but listed for reference only — Kepler is dropped from CUDA 12, not recommended)
-- **AMD Instinct (HPC) GPUs**: `gpu-compute-amd-mi50-32gb` (~$270-380 used), `gpu-compute-amd-mi100-32gb` (~$1170-1180 used) — standard PCIe cards, drop into the H11DSI/ROMED8-2T like the Tesla cards, but run **ROCm, not CUDA** (separate driver/container stack from the Nvidia cards).
+- **More Tesla GPUs**: `gpu-compute-tesla-p100-16gb` (cheap FP64, $80-220 used), `gpu-compute-tesla-t4-16gb` (low-power inference, $425-700 used), `gpu-compute-tesla-k80-24gb` (very cheap, $60-110 used, but listed for reference only — Kepler is dropped from CUDA 12, not recommended)
+- **AMD Instinct (HPC) GPUs**: `gpu-compute-amd-mi50-32gb` ($540-660 used), `gpu-compute-amd-mi100-32gb` ($999-1330 used) — standard PCIe cards, drop into the H11DSI/ROMED8-2T like the Tesla cards, but run **ROCm, not CUDA** (separate driver/container stack from the Nvidia cards).
 
 Adding a new build: create `builds/<name>.json` referencing existing `part_id`s (add new parts to `data/parts.json` first if needed), then price it with the script.
