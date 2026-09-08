@@ -155,9 +155,19 @@
     "category": "wifi",
     "name": "Gigabyte GC-WIFI7",
     "specs": "WiFi 7 Tri-Band QAM/PCIe expansion card, Intel BE200 chipset, iwlwifi OK on kernel 6.6+",
-    "notes": null,
+    "notes": "NOT USED BY DEFAULT in dual-epyc: the H11DSI has only 5 physical PCIe slots, and 2x dual-slot V100 (4 slot-widths) + 1x single-slot Quadro P1000 (1 slot-width) already fill all 5 - there is no slot left for this card. See wifi-usb-mt7921 for the swap used instead. Still a fine choice for any build with a free slot.",
     "offers": [
       {"price_usd": 50, "condition": "new", "source": "microcenter", "url": "https://www.microcenter.com/product/693116/GC-WIFI7_WiFi_7_Tri-Band_QAM-PCIe_Expansion_Card"}
+    ]
+  },
+  {
+    "id": "wifi-usb-mt7921",
+    "category": "wifi",
+    "name": "USB WiFi 6E adapter (MT7921AU chipset, e.g. EDUP AX3000M / ALFA AWUS036AXML)",
+    "specs": "Tri-band 6GHz/5GHz/2.4GHz, USB 3.0, in-kernel Linux support since kernel 5.18 (Ubuntu 22.10+/Debian 12+/Fedora 37+) - genuinely plug-and-play, no out-of-tree driver needed",
+    "notes": "SWAPPED IN for dual-epyc in place of the Gigabyte GC-WIFI7 PCIe card, which has no free slot to occupy (see that part's notes). WiFi 6E instead of 7, but MT7921AU has years of mature in-kernel Linux support, which the Intel BE200 WiFi7 chipset does not yet match - a better fit for a Linux scientific workstation regardless of the slot issue. Uses a USB port, not a PCIe slot.",
+    "offers": [
+      {"price_usd": 25, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/EDUP-Wireless-802-11AX-Tri-Band-Compatible/dp/B0CZ82RM5L", "price_high_usd": 35}
     ]
   },
   {

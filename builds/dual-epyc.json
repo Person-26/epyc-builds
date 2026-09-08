@@ -1,7 +1,12 @@
 {
   "name": "Dual EPYC",
-  "description": "Dual-socket EPYC 7763 (Milan) workstation with 512GB RAM and 2x Tesla V100 for ML compute. Corrected revision of the single-socket GPU-EPYC build.",
+  "description": "Dual-socket EPYC 7763 (Milan) workstation with 512GB RAM and 2x Tesla V100 for ML compute. Corrected revision of the single-socket GPU-EPYC build; PCIe slot budget, power delivery, and circuit capacity checked for physical buildability (see integration_notes).",
   "intent": "General-purpose CPU + large-memory workstation for heavy multi-threaded workloads (simulation, compilation, large in-memory datasets/VMs) with secondary GPU-accelerated ML fine-tuning/inference. Core count and RAM capacity are the primary targets; GPU compute is supporting, not the main workload.",
+  "integration_notes": [
+    "PCIe SLOT BUDGET IS EXACTLY FULL: the H11DSI has 5 physical PCIe slots (2x x16 + 3x x8, per the Supermicro manual's slot table). 2x dual-slot V100 cards need 4 slot-widths, and the single-slot Quadro P1000 needs 1 more - that's all 5 slots, with nothing free. This is why the WiFi card is USB (wifi-usb-mt7921), not the PCIe GC-WIFI7 - there is no slot left for it. If a future revision adds any other PCIe card (a second NIC, a capture card, etc.), something else has to come out first - there is no spare slot to add to.",
+    "POWER DELIVERY VERIFIED WORKING: the Cooler Master PSU has only 2 EPS/CPU-8pin connectors (one 4+4pin, one 8pin) - exactly enough for the two CPU sockets (JPWR2/JPWR3) with none spare. This is NOT a problem for the GPUs, though: the Tesla V100's 8-pin EPS-style input is fed via the adapter-cpu8pin-to-dual-pcie8pin cable, which takes power from two of the PSU's 5 spare PCIe 6+2pin connectors (2 per GPU, 4 of 5 used) rather than from an EPS connector - confirmed against NVIDIA's own V100 PCIe product brief. No PSU cabling shortfall.",
+    "CIRCUIT CAPACITY IS TIGHT BUT WORKABLE: estimated peak draw is ~1250-1320W (2x280W CPUs + 2x250W GPUs + ~150-200W for RAM/board/drives/fans), against the 1600W PSU (healthy ~20-25% headroom) - but a standard US 15A/120V circuit is only rated for ~1440W continuous by code. This build should be fine on a dedicated 15A circuit with nothing else sharing it, but is close enough to the limit that a shared circuit or a 20A/240V circuit is the safer choice for sustained full-load compute jobs."
+  ],
   "source_file": "Dual EPYC.txt",
   "items": [
     {"part_id": "epyc-7763", "qty": 2, "note": "SWAPPED from epyc-7713 per the standing purchase-time rule: both are the same core count (64c/128t) and use the SAME cooler (ARCTIC 4U-M is rated up to 350W, comfortably covering the 7763's 280W). At their verified low ends both currently price at $850 - a tie, not a strict win for either - but with cooler cost no longer a factor, 7763's higher base clock (2.45GHz vs 2.0GHz) makes it the better pick at an equal price, so it wins the tie. Re-check both live prices at purchase time: if 7713 is ever strictly cheaper than 7763, swap back (same part count, same cooler, just the part_id)."},
@@ -14,7 +19,7 @@
     {"part_id": "case-enthoo-pro2-server", "qty": 1},
     {"part_id": "fan-arctic-p12-pro", "qty": 1},
     {"part_id": "fan-arctic-p14-pro-5pack", "qty": 1},
-    {"part_id": "wifi-gigabyte-gc-wifi7", "qty": 1},
+    {"part_id": "wifi-usb-mt7921", "qty": 1, "note": "SWAPPED from wifi-gigabyte-gc-wifi7: no PCIe slot is free for a WiFi card once 2x V100 + 1x Quadro P1000 fill all 5 of the H11DSI's slots (see integration_notes). This USB adapter needs no slot, and its MT7921AU chipset has more mature in-kernel Linux support than the PCIe card's Intel BE200 anyway."},
     {"part_id": "gpu-display-quadro-p1000", "qty": 1},
     {"part_id": "gpu-compute-tesla-v100-16gb", "qty": 2},
     {"part_id": "adapter-cpu8pin-to-dual-pcie8pin", "qty": 2},
