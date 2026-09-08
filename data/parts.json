@@ -221,7 +221,7 @@
     "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost",
     "notes": "Higher-clock alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead.",
     "offers": [
-      {"price_usd": 1200, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/389078806417", "price_high_usd": 1340}
+      {"price_usd": 450, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 950}
     ]
   },
   {
