@@ -1,0 +1,16 @@
+{
+  "name": "Consumer Workstation",
+  "description": "Budget AM4 desktop-tier workstation: Ryzen 7 5700X, 32GB DDR4-3600, single RTX 3060 12GB. The cheapest coherent build in this database, using consumer desktop hardware instead of server-tier EPYC where the workload doesn't need EPYC's core count, RAM capacity, or multi-GPU PCIe lanes.",
+  "intent": "Entry-level local ML/inference dev workstation on a tight budget. A single consumer GPU is enough VRAM/throughput for model development and light inference; CPU/RAM/platform cost is minimized rather than maximized, unlike the dual-epyc and gpu-epyc builds.",
+  "source_file": null,
+  "items": [
+    {"part_id": "cpu-ryzen-5700x", "qty": 1},
+    {"part_id": "mobo-b550-atx", "qty": 1},
+    {"part_id": "ram-ddr4-3600-32gb", "qty": 1, "note": "32GB kit (2x16GB)"},
+    {"part_id": "cooler-thermalright-pa120-se", "qty": 1, "note": "mandatory - the 5700X ships without a cooler (WOF)"},
+    {"part_id": "case-atx-budget", "qty": 1},
+    {"part_id": "psu-650w-gold", "qty": 1},
+    {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},
+    {"part_id": "gpu-consumer-rtx-3060-12gb", "qty": 1}
+  ]
+}

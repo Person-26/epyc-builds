@@ -430,5 +430,205 @@
     "offers": [
       {"price_usd": 10, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P12-Max-High-Performance-Controlled/dp/B09VDNKL4G"}
     ]
+  },
+  {
+    "id": "gpu-consumer-rtx-3060-12gb",
+    "category": "gpu-compute",
+    "name": "Nvidia GeForce RTX 3060 12GB",
+    "specs": "Ampere (GA106), 12GB GDDR6 @ 360GB/s (192-bit bus), FP32 ~12.7 TFLOPS, FP64 negligible (~0.2 TFLOPS, standard 1:64 consumer ratio - not an FP64/HPC part), 170W TDP, dual-slot, one 8-pin (some AIB variants use 12VHPWR)",
+    "notes": "Non-FP64 consumer GPU: cheapest usable 12GB card for local-LLM inference/dev at modest speed, good $/GB. Fully supported on current drivers/CUDA 12.x. No FP64/HPC value - contrast with the Tesla V100 entries elsewhere in this database, which trade consumer throughput for real FP64 compute.",
+    "offers": [
+      {"price_usd": 260, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3060-12gb", "price_high_usd": 280}
+    ]
+  },
+  {
+    "id": "gpu-consumer-rtx-4060-ti-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia GeForce RTX 4060 Ti 16GB",
+    "specs": "Ada Lovelace (AD106), 16GB GDDR6 @ 288GB/s (128-bit bus - bandwidth-limited relative to VRAM size), FP32 ~22.1 TFLOPS, FP64 negligible (~0.34 TFLOPS, 1:64 ratio), 165W TDP, dual-slot, single 8-pin",
+    "notes": "Best VRAM-per-dollar in the 16GB consumer tier - fits larger quantized LLMs than the 3060/4070, though the narrow 128-bit bus caps bandwidth well below the 4070. CAUTION: the far more common 8GB variant shares the same product name and is frequently cross-listed/mislabeled as this 16GB SKU - confirm VRAM capacity explicitly before buying. Fully supported CUDA 12.x.",
+    "offers": [
+      {"price_usd": 270, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4060-ti-16gb", "price_high_usd": 650}
+    ]
+  },
+  {
+    "id": "gpu-consumer-rtx-4070-12gb",
+    "category": "gpu-compute",
+    "name": "Nvidia GeForce RTX 4070 12GB",
+    "specs": "Ada Lovelace (AD104), 12GB GDDR6X @ 504GB/s (192-bit bus), FP32 ~29 TFLOPS, FP64 negligible (~0.45 TFLOPS, 1:64 ratio), 200W TDP, dual/triple-slot depending on AIB, single 8-pin or 12VHPWR",
+    "notes": "Best raw FP32 throughput and memory bandwidth of the consumer GPU tier in this database, at the cost of less VRAM headroom than the 4060 Ti 16GB. Fully supported CUDA 12.x. Good middle ground: faster than the 3060, more bandwidth than the 4060 Ti 16GB.",
+    "offers": [
+      {"price_usd": 430, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4070", "price_high_usd": 570}
+    ]
+  },
+  {
+    "id": "gpu-inference-tesla-p4-8gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla P4 8GB",
+    "specs": "Pascal, 8GB GDDR5 @ 192GB/s, FP32 ~5.5 TFLOPS, FP64 very weak (~0.18 TFLOPS, 1:32 Pascal ratio), INT8 ~22 TOPS (its actual design target), 75W TDP, single-slot, passive/no onboard fan, no external power connector (bus-power only)",
+    "notes": "EOL FLAG: Pascal architecture is deprecated starting CUDA 13 - CUDA 12.x is the last toolkit branch with full support, so treat this as a last-call part, not a long-term investment (same caveat as this database's Tesla K80 entry, though Pascal is not as thoroughly dead as Kepler). Cheapest inference card in the database by far. Passive cooling like the V100/P100 entries - needs a dedicated shroud/fan if used outside a server chassis.",
+    "offers": [
+      {"price_usd": 70, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/tesla-p4", "price_high_usd": 200}
+    ]
+  },
+  {
+    "id": "gpu-inference-rtx-a4000-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia RTX A4000 16GB",
+    "specs": "Ampere (GA104), 16GB GDDR6 with ECC @ 448GB/s, FP32 ~19.2 TFLOPS, FP64 weak (~0.3 TFLOPS, 1:64 ratio - workstation Ampere doesn't get datacenter-class 1:2 FP64), 140W TDP, single-slot, single 6-pin PCIe power connector, blower-style self-contained cooler",
+    "notes": "Best $/GB with ECC VRAM in the inference-class tier, and the easiest of this database's datacenter/workstation cards to physically integrate - single-slot, blower-cooled (no shroud needed), light 140W/single-6-pin power draw. Fully supported CUDA 12.x, no EOL flag.",
+    "offers": [
+      {"price_usd": 800, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-a4000", "price_high_usd": 850}
+    ]
+  },
+  {
+    "id": "gpu-inference-rtx-a5000-24gb",
+    "category": "gpu-compute",
+    "name": "Nvidia RTX A5000 24GB",
+    "specs": "Ampere (GA102), 24GB GDDR6 with ECC @ 768GB/s, FP32 ~27.8 TFLOPS, FP64 weak (~0.43 TFLOPS, 1:64 ratio), ~222 TFLOPS tensor (sparsity), 230W TDP, dual-slot, blower cooler",
+    "notes": "PRICED ABOVE THIS DATABASE'S COST-EFFECTIVENESS BAR: at $2000+ used, a single card eats a large fraction of the repo's $10k build cap for 24GB, when the existing Tesla V100 32GB entry (gpu-compute-tesla-v100-32gb, $618-719) already offers more VRAM for a third the price - trading Ampere/RT-core features for real FP64 compute. Listed for completeness/comparison; not wired into any build by default.",
+    "offers": [
+      {"price_usd": 2000, "condition": "used", "source": "ebay/rigprice", "url": "https://www.ebay.com/shop/rtx-a5000", "price_high_usd": 2950}
+    ]
+  },
+  {
+    "id": "gpu-inference-nvidia-l4-24gb",
+    "category": "gpu-compute",
+    "name": "Nvidia L4 24GB",
+    "specs": "Ada Lovelace (AD104-based datacenter variant), 24GB GDDR6 @ 300GB/s, FP32 ~30.3 TFLOPS, FP64 essentially absent (Nvidia's own datasheet doesn't list an FP64 figure), 72W TDP, single-slot, no external power connector (bus-power, PCIe Gen4 x16)",
+    "notes": "POOR VALUE FOR THIS DATABASE'S USED-MARKET FRAMING: cloud-inference demand is keeping used prices near-new enterprise levels ($1400-3700+ as of Sept 2026, trending upward) rather than the steep used-market discount seen on the P4/A4000/older Tesla cards. Best specs/efficiency of any card here (single-slot, 72W, no power connector) but doesn't currently beat the existing Tesla T4 entry (gpu-compute-tesla-t4-16gb, $425-700) on cost-effectiveness for inference work. Listed for completeness; not wired into any build by default.",
+    "offers": [
+      {"price_usd": 1400, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/nvidia-l4-24gb", "price_high_usd": 3700}
+    ]
+  },
+  {
+    "id": "cpu-ryzen-5700x",
+    "category": "cpu",
+    "name": "AMD Ryzen 7 5700X",
+    "specs": "8C/16T, Zen 3 (Vermeer), AM4, 65W TDP, 3.4GHz base/4.6GHz boost, 32MB L3, PCIe 4.0. 24 total PCIe lanes (16 CPU-direct for GPU + 4 CPU-direct NVMe + 4 chipset uplink).",
+    "notes": "Consumer-desktop CPU tier, entry point for a lower-end workstation alternative to this database's server-tier EPYC platforms. Essentially price-tied with the 5800X ($133 vs $135 used, Sept 2026) - picked as the default on the tiebreak because its 65W TDP allows a cheaper/quieter cooler for ~4% less multi-thread performance than the 105W 5800X. Standing rule (same pattern as this database's epyc-7713/epyc-7763 tiebreak): re-check both at purchase time, swap to the 5800X if it's ever strictly cheaper. IMPORTANT: boxed retail units are 'WOF' (Without Fan) - no stock cooler included, a cooler is a mandatory separate line item (see cooler-thermalright-pa120-se).",
+    "offers": [
+      {"price_usd": 133, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5700x"}
+    ]
+  },
+  {
+    "id": "cpu-ryzen-5800x",
+    "category": "cpu",
+    "name": "AMD Ryzen 7 5800X",
+    "specs": "8C/16T, Zen 3 (Vermeer), AM4, 105W TDP, 3.8GHz base/4.7GHz boost, 32MB L3, PCIe 4.0, same 24 total PCIe lanes as the 5700X",
+    "notes": "Alternative to cpu-ryzen-5700x - same core count and lane budget, higher clocks at higher power draw. See that part's notes for the standing purchase-time tiebreak rule. Also boxed 'WOF' (no stock cooler).",
+    "offers": [
+      {"price_usd": 135, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5800x"}
+    ]
+  },
+  {
+    "id": "mobo-b550-atx",
+    "category": "motherboard",
+    "name": "B550 ATX motherboard (e.g. ASRock B550 Phantom Gaming 4/ac, Gigabyte B550 AORUS Elite)",
+    "specs": "AM4 socket, 1x PCIe 4.0 x16 CPU-direct GPU slot, 1x PCIe 4.0 x4 CPU-direct M.2, additional chipset-attached M.2/SATA at PCIe 3.0 (DMI-shared bandwidth), ATX form factor",
+    "notes": "B550 is EOL (no new stock from AMD) - used boards ($50-90 on eBay) are the better value on this now-mature platform vs. increasingly reseller-inflated new listings. VRM varies by SKU but any mainstream B550 board comfortably handles the 65-105W Ryzen 5000 CPUs in this database, no need for premium VRM. The CPU's 20 usable lanes (16 GPU + 4 M.2) are fully consumed by one GPU + one primary NVMe drive - a second NVMe drops to chipset-attached PCIe 3.0 x4, fine for a secondary drive only.",
+    "offers": [
+      {"price_usd": 70, "condition": "used", "source": "ebay/pcpartpicker", "url": "https://pcpartpicker.com/product/Ytdrxr/asrock-b550-phantom-gaming-4ac-atx-am4-motherboard-b550-phantom-gaming-4ac", "price_high_usd": 110}
+    ]
+  },
+  {
+    "id": "ram-ddr4-3600-32gb",
+    "category": "ram",
+    "name": "32GB (2x16GB) DDR4-3600 CL18 kit (e.g. Corsair Vengeance LPX/RGB Pro SL)",
+    "specs": "Consumer UDIMM, non-ECC, dual-channel kit. DDR4-3600 is the AM4 Infinity Fabric 1:1 sweet spot (higher speeds desync FCLK from MCLK).",
+    "notes": "PRICE VERIFIED (Sept 2026): $72-104 across multiple PCPartPicker-aggregated retail listings; a single Newegg listing at $228 was excluded as stale/inflated relative to this cross-source range - same DDR4 pricing-volatility pattern flagged elsewhere in this database (README: DDR4-3200 RDIMM previously mispriced 5-8x from a single source). A 64GB kit (~2x this price) is also workable and still lands the full consumer-desktop platform well under $700.",
+    "offers": [
+      {"price_usd": 72, "condition": "new", "source": "pcpartpicker-aggregated", "url": "https://pcpartpicker.com/product/bjjNnQ/corsair-vengeance-rgb-pro-sl-32-gb-2-x-16-gb-ddr4-3600-cl18-memory-cmh32gx4m2d3600c18w", "price_high_usd": 104}
+    ]
+  },
+  {
+    "id": "cooler-thermalright-pa120-se",
+    "category": "cooling",
+    "name": "Thermalright Peerless Assassin 120 SE",
+    "specs": "Dual-tower air cooler, 6 heatpipes, dual 120mm PWM fans, AM4/AM5/LGA1700 compatible",
+    "notes": "Mandatory line item for either Ryzen 5000 CPU pick above - both ship 'WOF' (Without Fan). Widely cited as the current budget-cooler value leader (GamersNexus-benchmarked competitive temps at this price point); comfortably handles either the 65W or 105W TDP tier. Functionally the AM4/AM5/LGA1700 equivalent of this database's cooler-arctic-4u-m pick for the server-tier EPYC builds.",
+    "offers": [
+      {"price_usd": 35, "condition": "new", "source": "amazon/microcenter", "url": "https://www.microcenter.com/product/704461/thermalright-peerless-assassin-120-se-argb-cpu-air-cooler", "price_high_usd": 50}
+    ]
+  },
+  {
+    "id": "case-atx-budget",
+    "category": "case",
+    "name": "Budget ATX mid-tower (e.g. Corsair 4000D Airflow, Fractal Design Focus 2)",
+    "specs": "True ATX mid-tower, 2x 120mm fans pre-installed",
+    "notes": "Confirm ATX, not Micro-ATX, before buying - the Montech Air 100 initially looked cheaper (~$68) but turned out to be Micro-ATX only and won't fit the full-ATX mobo-b550-atx board.",
+    "offers": [
+      {"price_usd": 75, "condition": "new", "source": "amazon/pcpartpicker", "url": "https://www.amazon.com/Corsair-4000D-Airflow-Tempered-Mid-Tower/dp/B08C7BGV3D", "price_high_usd": 97}
+    ]
+  },
+  {
+    "id": "psu-650w-gold",
+    "category": "psu",
+    "name": "650W 80+ Gold ATX PSU (e.g. EVGA SuperNOVA 650 GA, Cooler Master MWE Gold 650, Corsair RM650e)",
+    "specs": "650W, 80 Plus Gold, fully or semi-modular depending on model",
+    "notes": "Comfortably covers either Ryzen 5000 CPU (65-105W) plus a single mid-range consumer GPU (RTX 3060/4060 Ti-class, ~130-170W) with headroom. Sub-$60 prices seen during research were promo/rebate-adjusted; standing list price is realistically $70-90. Step up to 750W (same product families, ~$70-90) if pairing with the RTX 4070 12GB (200W) or above.",
+    "offers": [
+      {"price_usd": 70, "condition": "new", "source": "pcpartpicker-aggregated", "url": "https://pcpartpicker.com/product/J7F48d/cooler-master-mwe-gold-650-w-80-gold-certified-fully-modular-atx-power-supply-mpy-6501-afaag-us", "price_high_usd": 90}
+    ]
+  },
+  {
+    "id": "cpu-threadripper-3960x",
+    "category": "cpu",
+    "name": "AMD Ryzen Threadripper 3960X",
+    "specs": "24C/48T, Zen 2 (Castle Peak), sTRX4 socket, 3.8GHz base/4.5GHz boost, 128MB L3, 280W TDP, 72 usable PCIe 4.0 lanes (roughly 3x a consumer desktop platform's ~24 lanes)",
+    "notes": "Prosumer/HEDT tier, between the consumer-desktop and server-tier EPYC platforms in this database - meaningfully more PCIe lanes than consumer desktop for multi-GPU capability, cheaper than EPYC. Value pick over both the older 2990WX/2970WX (same price band but PCIe 3.0/60 lanes and known NUMA/core-parking quirks) and the pricier 3970X (same 72-lane count, ~$150-650 more for double the core count this platform doesn't need). REQUIRES an sTRX4/TRX40 motherboard - will NOT fit TR4/X399 boards used by 1st/2nd-gen Threadripper (see mobo-trx40-aorus-master). Not wired into any build by default.",
+    "offers": [
+      {"price_usd": 492, "condition": "used", "source": "ebay/biggo", "url": "https://www.ebay.com/itm/127949873937", "price_high_usd": 650}
+    ]
+  },
+  {
+    "id": "cpu-threadripper-2990wx",
+    "category": "cpu",
+    "name": "AMD Ryzen Threadripper 2990WX",
+    "specs": "32C/64T, Zen+, TR4 socket, 3.0GHz base/4.2GHz boost, 250W TDP, 60 usable PCIe 3.0 lanes",
+    "notes": "Cheaper alternative to cpu-threadripper-3960x with more raw cores for less money, but has a well-documented NUMA/core-parking quirk (4 CCDs, only 2 with direct memory access - software unaware of this loses significant performance) and PCIe 3.0-only lanes. Dominates its lower-core sibling the 2970WX (similar price, fewer cores). REQUIRES a TR4/X399 motherboard (see mobo-x399-aorus-gaming7) - incompatible with sTRX4/TRX40 boards.",
+    "offers": [
+      {"price_usd": 380, "condition": "used", "source": "ebay/biggo", "url": "https://biggo.com/s/threadripper%202990wx", "price_high_usd": 580}
+    ]
+  },
+  {
+    "id": "mobo-trx40-aorus-master",
+    "category": "motherboard",
+    "name": "Gigabyte TRX40 AORUS MASTER",
+    "specs": "sTRX4 socket, E-ATX, 4x PCIe 4.0 x16-length slots wired x16/x8/x16/x8 (supports up to quad-GPU), 3x PCIe 4.0 x4 M.2, quad-channel DDR4",
+    "notes": "Matches cpu-threadripper-3960x/3970x only - sTRX4/TRX40, NOT compatible with TR4-generation CPUs (2990WX/2970WX/1950X etc., physically different socket). Budget alternative: ASRock TRX40 Taichi seen as low as ~$288 during research.",
+    "offers": [
+      {"price_usd": 370, "condition": "used", "source": "ebay/biggo", "url": "https://www.ebay.com/itm/127960447970", "price_high_usd": 590}
+    ]
+  },
+  {
+    "id": "mobo-x399-aorus-gaming7",
+    "category": "motherboard",
+    "name": "Gigabyte X399 AORUS Gaming 7",
+    "specs": "TR4 socket, quad-slot GPU layout (x16/x16/x16/x8 or similar), PCIe 3.0, quad-channel DDR4",
+    "notes": "Pairs with cpu-threadripper-2990wx (and other TR4-generation Threadrippers) - NOT compatible with sTRX4/TRX40 CPUs. Comparable GPU slot capacity to the TRX40 board above, one generation behind on PCIe (3.0 vs 4.0).",
+    "offers": [
+      {"price_usd": 300, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/p/25034142327", "price_high_usd": 380}
+    ]
+  },
+  {
+    "id": "ram-ddr4-3200-32gb-udimm",
+    "category": "ram",
+    "name": "32GB DDR4-3200 UDIMM (non-ECC), per-stick",
+    "specs": "Standard desktop UDIMM, not RDIMM - non-Pro Threadripper (2990WX/3960X etc.) does not support registered/RDIMM memory, unlike Threadripper PRO or the EPYC platforms elsewhere in this database. Quad-channel: use 4 sticks for 128GB, or 2 for a lighter 64GB build.",
+    "notes": "Commodity desktop memory, meaningfully cheaper per-GB than this database's server RDIMM entry (ram-ddr4-3200-32gb, $125-320/stick) since it's not server-validated RDIMM. A 4-stick 128GB kit at the low end runs roughly $300-400 total.",
+    "offers": [
+      {"price_usd": 75, "condition": "used", "source": "ebay/biggo", "url": "https://biggo.com/s/DDR4-3200%2032GB%20UDIMM", "price_high_usd": 210}
+    ]
+  },
+  {
+    "id": "cooler-noctua-nh-u14s-sp3",
+    "category": "cooling",
+    "name": "Noctua NH-U14S TR4-SP3",
+    "specs": "SP3/TR4/sTRX4/sWRX8-socket 140mm cooler, larger than the NH-U12S TR4-SP3 already in this database",
+    "notes": "Recommended upgrade over cooler-noctua-nh-u12s-sp3 for the 280W Threadripper 3960X/3970X and 250W 2990WX in this database - same logic as this database's existing cooler-arctic-4u-m note about stepping up cooling for 280W-class chips. Confirmed via Noctua's own compatibility FAQ: the TR4-SP3 mount family (U12S/U14S/U9) works across TR4, sTRX4, sWRX8, and SP3 sockets despite those being electrically distinct socket generations - the same cooler SKU family works for both the Threadripper tier here and the EPYC builds elsewhere in this database. Standard AM4/LGA115x/LGA1700 coolers do NOT fit TR4/sTRX4 - the socket is physically much larger.",
+    "offers": [
+      {"price_usd": 110, "condition": "new", "source": "amazon/newegg", "url": "https://www.newegg.com/p/pl?d=Noctua+NH-U14S+TR4-SP3", "price_high_usd": 158}
+    ]
   }
 ]
