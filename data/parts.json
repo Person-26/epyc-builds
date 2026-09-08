@@ -292,11 +292,11 @@
     ]
   },
   {
-    "id": "case-openframe-6gpu-mining",
+    "id": "case-openframe-6gpu",
     "category": "case",
-    "name": "Open-air 6-GPU mining rig frame",
-    "specs": "Steel/aluminum frame, ATX/mATX motherboard support, holds 6 GPUs vertically via risers, dual PSU mounting, stackable",
-    "notes": "Fallback for the GPU-EPYC build if the Phanteks Enthoo Pro 2 can't physically clear 6x full-length V100 cards; requires 5 more riser cables (1 already in DB) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
+    "name": "Open-air 6-GPU compute chassis frame",
+    "specs": "Steel/aluminum open frame, ATX/mATX motherboard support, holds 6 GPUs via risers, dual PSU mounting, stackable",
+    "notes": "PROMOTED TO DEFAULT for the GPU-EPYC build: the ROMED8-2T has only 7 physical PCIe slots, and 6 dual-slot V100 cards need 12 slot-widths of clearance, so the GPUs must be relocated off the board via risers regardless of case - that's why 6 riser cables are already in this build. The Phanteks Enthoo Pro 2's built-in GPU support is a single vertical mount (up to 3-slot width), not a 6-card layout, so it was never actually a fit for this build; this open frame is designed for exactly this riser-mounted multi-GPU layout. Needs 5 more riser cables (1 already in the database) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
     "offers": [
       {"price_usd": 40, "condition": "new", "source": "ebay/amazon", "url": "https://www.ebay.com/p/25004560574", "price_high_usd": 90}
     ]

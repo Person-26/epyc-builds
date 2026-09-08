@@ -26,6 +26,10 @@ def main():
     print(f"{build['name']}: {build['description']}")
     if "intent" in build:
         print(f"Intent: {build['intent']}")
+    if "integration_notes" in build:
+        print("Integration notes:")
+        for note in build["integration_notes"]:
+            print(f"  - {note}")
     print()
     total = 0.0
     for item in build["items"]:
