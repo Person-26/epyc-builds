@@ -215,7 +215,7 @@
     "category": "cpu",
     "name": "AMD EPYC 7763",
     "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost, 256MB L3",
-    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1000, logically pricier than the 7713 since it's the top Milan bin. Rebrand/unlocked-firmware variants (7J13/7C13/7Y83) run $1050-1800+ but are a distinct SKU category, not a plain 7763.",
+    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1500 (rebrand/unlocked-firmware variants like 7J13/7C13/7Y83 run separately, up to $1800+, and are a distinct SKU, not a plain 7763). See dual-epyc.json's epyc-7713 line for the standing purchase-time rule: buy whichever of 7713+ARCTIC-cooler or 7763+Noctua-cooler is cheaper in total at the moment of purchase.",
     "offers": [
       {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 1500}
     ]
