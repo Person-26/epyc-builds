@@ -94,9 +94,9 @@
     "category": "psu-accessory",
     "name": "HKCY PW-001 1200W Server PSU Breakout Board Adapter, 17 ports ATX 6-pin",
     "specs": "For DPS-800GB/1200FB/1200QB-style server PSUs",
-    "notes": "LOW CONFIDENCE: could not independently re-triangulate this exact SKU with 2+ direct sightings this round; $20 sits within the generic breakout-board market band ($10-38) but isn't firmly confirmed. Verify against a live listing before purchase.",
+    "notes": "CONFIRMED: this exact spec (1200W, 17-port ATX 6-pin, DPS-800GB/1200FB/1200QB) is sold under many identical OEM rebrands - Chenyang/CY, NFHK, xiwai, Cablecc, and HKCY are the same board with different stickers, a common pattern for this class of cheap breakout board. Triangulated across those rebrands: $18-35.",
     "offers": [
-      {"price_usd": 20, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/0ZF-010R-00149"}
+      {"price_usd": 18, "condition": "new", "source": "newegg/amazon/ebay (identical OEM rebrands)", "url": "https://www.newegg.com/p/0ZF-010R-00149", "price_high_usd": 35}
     ]
   },
   {
@@ -165,9 +165,9 @@
     "category": "gpu-display",
     "name": "Nvidia Quadro P1000 4GB",
     "specs": "Display-only professional card, fits an x8 slot",
-    "notes": "Replaces a rejected RTX 4060 consumer GPU as the display adapter; alternative is the H11DSI's onboard BMC VGA (headless). LOW CONFIDENCE: exact current price wasn't cleanly re-triangulated this round (search snippets didn't surface clean sold-listing prices); $40-60 is consistent with known market history but not freshly confirmed.",
+    "notes": "Replaces a rejected RTX 4060 consumer GPU as the display adapter; alternative is the H11DSI's onboard BMC VGA (headless). PRICE CONFIRMED: multiple live eBay listings (Dell/PNY/HP variants) cluster $50-75; the earlier $40 floor was slightly optimistic. An HP-branded variant listing at $151 is an outlier, not representative.",
     "offers": [
-      {"price_usd": 40, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Quadro+P1000", "price_high_usd": 60}
+      {"price_usd": 50, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Quadro+P1000", "price_high_usd": 75}
     ]
   },
   {
