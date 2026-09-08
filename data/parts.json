@@ -63,8 +63,8 @@
     "id": "cooler-arctic-4u-m",
     "category": "cooling",
     "name": "ARCTIC Freezer 4U-M",
-    "specs": "SP3 CPU cooler, rated ~225W (fits EPYC 7713/7742; for 280W parts like 7763/7773X use Noctua NH-U12S SP3 instead)",
-    "notes": "Price nudged up after verification ($53-55 was stale; Phoronix/AVADirect/Walmart/HSSL all currently show $60-75).",
+    "specs": "SP3/SP6/TR4/sTRX4/sWRX8 cooler, officially rated by ARCTIC for up to 350W TDP - comfortably covers every CPU in this database including the 280W 7763",
+    "notes": "SPEC CORRECTED: earlier entries here (and in epyc-7763's notes) claimed this cooler was rated ~225W and that the 280W 7763 needed the pricier Noctua NH-U12S SP3 instead. Checked ARCTIC's own product page directly - official rating is up to 350W TDP, confirmed further by a Phoronix review showing competitive temps (66-83C under load) at high TDP vs Noctua coolers. The Noctua is not required for the 7763; this cooler works for both 7713 and 7763, just running somewhat hotter (not dangerously) at 280W than at 225W. Price nudged up after verification ($53-55 was stale; Phoronix/AVADirect/Walmart/HSSL all currently show $60-75).",
     "offers": [
       {"price_usd": 60, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M", "price_high_usd": 75}
     ]
@@ -215,7 +215,7 @@
     "category": "cpu",
     "name": "AMD EPYC 7763",
     "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost, 256MB L3",
-    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. 280W exceeds the ARCTIC 4U-M's ~225W rating; pair with cooler-noctua-nh-u12s-sp3 instead. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1500 (rebrand/unlocked-firmware variants like 7J13/7C13/7Y83 run separately, up to $1800+, and are a distinct SKU, not a plain 7763). See dual-epyc.json's epyc-7713 line for the standing purchase-time rule: buy whichever of 7713+ARCTIC-cooler or 7763+Noctua-cooler is cheaper in total at the moment of purchase.",
+    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. COOLING CORRECTED: earlier notes here claimed 280W exceeded the ARCTIC 4U-M's rating and required the Noctua NH-U12S SP3 - checked ARCTIC's spec page directly, the 4U-M is rated for up to 350W, so it handles the 7763 fine (just runs somewhat hotter than at 225W, not dangerously). The Noctua is a fine alternative but not required. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1500 (rebrand/unlocked-firmware variants like 7J13/7C13/7Y83 run separately, up to $1800+, and are a distinct SKU, not a plain 7763). See dual-epyc.json's epyc-7713 line for the standing purchase-time rule: since both use the same ARCTIC cooler now, simply buy whichever CPU is cheaper.",
     "offers": [
       {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 1500}
     ]
@@ -254,8 +254,8 @@
     "id": "cooler-noctua-nh-u12s-sp3",
     "category": "cooling",
     "name": "Noctua NH-U12S TR4-SP3",
-    "specs": "SP3-socket 120mm cooler, premium-grade, rated for higher-TDP EPYC/Threadripper (e.g. 280W parts like the 7763/7773X)",
-    "notes": "Correct SKU is the TR4-SP3 variant, not the DX-3647 (that one is for Intel LGA3647) — do not order the wrong one.",
+    "specs": "SP3-socket 120mm cooler, premium-grade, suitable for higher-TDP EPYC/Threadripper",
+    "notes": "Correct SKU is the TR4-SP3 variant, not the DX-3647 (that one is for Intel LGA3647) — do not order the wrong one. NOT required for the 7763 as earlier notes claimed - the cheaper ARCTIC 4U-M (cooler-arctic-4u-m) is officially rated up to 350W and covers it. Only worth it if going even higher (e.g. a 7773X at 280W+ needing lower noise/better headroom) or as a personal preference.",
     "offers": [
       {"price_usd": 80, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/noctua-nh-u12s-tr4-sp3-premium-grade-120mm-cpu-cooler-for-amd-tr4-sp3/p/13C-0005-00141", "price_high_usd": 90}
     ]
