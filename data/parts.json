@@ -390,5 +390,15 @@
     "offers": [
       {"price_usd": 999, "condition": "used", "source": "ebay/gpudojo", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1330}
     ]
+  },
+  {
+    "id": "fan-shroud-tesla-v100-40mm",
+    "category": "gpu-cooling",
+    "name": "Tesla 40mm fan shroud kit (fan included) for V100/P100/P40/K80/M40",
+    "specs": "3D-printed shroud + 40x28mm blower fan, mounts directly onto the card's passive heatsink",
+    "notes": "REQUIRED, not optional: the Tesla V100 PCIe (and P100, K80) is a passively-cooled card with no onboard fan - it's designed for a server chassis with high-static-pressure front-to-back airflow. Bolted into a tower case or open frame and cooled only by ambient case fans, it will thermal-throttle within minutes. One of these kits per V100/P100/K80 card is required for reliable operation outside a proper server chassis. Not needed for the T4 (has its own blower) or for AMD Instinct MI50/MI100 (also passive, but a matching shroud kit would need separate sourcing - not covered here).",
+    "offers": [
+      {"price_usd": 18.95, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/155888757925"}
+    ]
   }
 ]
