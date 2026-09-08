@@ -1,5 +1,7 @@
 # EPYC Builds
 
+[![GitHub Repo](https://img.shields.io/badge/GitHub-epyc--builds-blue?logo=github)](https://github.com/Person-26/epyc-builds)
+
 A parts database and build configurations for EPYC-based workstation builds, replacing the original `Dual EPYC.txt` and `GPU EPYC` freeform notes.
 
 Scope: used/workstation-tier parts only, sized for a total build cost of roughly $10k or less. Datacenter-class accelerators (Nvidia A100/H100, AMD Instinct MI210/MI250X/MI300X) were considered and excluded — they're new-market enterprise gear priced from ~$4k to $33k+ per card, well outside a personal workstation budget.
