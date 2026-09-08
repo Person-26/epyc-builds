@@ -4,9 +4,9 @@
   "intent": "General-purpose CPU + large-memory workstation for heavy multi-threaded workloads (simulation, compilation, large in-memory datasets/VMs) with secondary GPU-accelerated ML fine-tuning/inference. Core count and RAM capacity are the primary targets; GPU compute is supporting, not the main workload.",
   "source_file": "Dual EPYC.txt",
   "items": [
-    {"part_id": "epyc-7713", "qty": 2},
+    {"part_id": "epyc-7713", "qty": 2, "note": "kept at full 64c/128t per socket despite $7.19/core vs $2.88/core for the 7452 — this build's intent is to maximize CPU compute value, and a cheaper-per-core CPU only wins on paper if raw core count is discounted; going wider (more sockets/nodes) to hit the same total core count adds board, chassis, PSU, and networking cost per node that a per-core dollar figure ignores, so total cores per dollar at fixed socket count is the right comparison here, not $/core alone"},
     {"part_id": "mobo-h11dsi", "qty": 1},
-    {"part_id": "ram-ddr4-3200-32gb", "qty": 16, "note": "16x32GB = 512GB total"},
+    {"part_id": "ram-ddr4-3200-32gb", "qty": 16, "note": "16x32GB = 512GB total; already the cheapest $/GB RAM in the database (DDR4-3200 sticks), no fix needed"},
     {"part_id": "cooler-arctic-4u-m", "qty": 2},
     {"part_id": "psu-coolermaster-vplat-1600", "qty": 1},
     {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},

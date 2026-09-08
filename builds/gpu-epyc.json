@@ -1,12 +1,12 @@
 {
   "name": "GPU EPYC",
-  "description": "Single-socket EPYC 7742 (Rome) build with 256GB RAM and 6x Tesla V100 for GPU compute. Earlier/alternate design superseded in part by the Dual EPYC revision (fixed part numbers, faster RAM, non-consumer display GPU).",
+  "description": "Single-socket EPYC 7452 (Rome) build with 256GB RAM and 6x Tesla V100 for GPU compute. Revised for cost-effectiveness against its own intent: RAM swapped to cheaper/faster DDR4-3200, CPU downsized since it only needs to feed the GPUs.",
   "intent": "Dedicated multi-GPU node for ML training/inference throughput. GPU count and VRAM capacity are the primary targets; CPU and RAM exist only to keep the GPUs fed (data loading/orchestration), not as a workload target in their own right.",
   "source_file": "GPU EPYC",
   "items": [
-    {"part_id": "epyc-7742", "qty": 1},
+    {"part_id": "epyc-7452", "qty": 1, "note": "downsized from 7742 (64c/128t, $8.58/core) — 32c/64t at $2.88/core is plenty to feed 6 GPUs, which is the CPU's only job per this build's intent"},
     {"part_id": "mobo-romed8-2t", "qty": 1},
-    {"part_id": "ram-ddr4-2133-256gb-kit", "qty": 1},
+    {"part_id": "ram-ddr4-3200-32gb", "qty": 8, "note": "8x32GB = 256GB total; replaces the DDR4-2133 kit ($3.83/GB) with faster sticks at $0.47/GB, same capacity"},
     {"part_id": "cooler-arctic-4u-m", "qty": 1},
     {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},
     {"part_id": "hdd-hgst-4tb-hus724040ala640", "qty": 1},

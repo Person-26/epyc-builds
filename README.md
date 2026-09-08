@@ -19,8 +19,10 @@ python3 scripts/price_build.py builds/gpu-epyc.json
 
 ## Builds
 
-- **dual-epyc** — dual-socket EPYC 7713 (Milan), 512GB DDR4-3200, 2x Tesla V100. Corrected revision of `gpu-epyc` (fixed nonexistent part numbers, faster RAM, non-consumer display GPU).
-- **gpu-epyc** — single-socket EPYC 7742 (Rome), 256GB DDR4-2133, 6x Tesla V100. Earlier design, several choices later revised in `dual-epyc`. Now also includes a case/fans/NIC/thermal paste (previously missing) — the Phanteks case fits this ATX build too, but verify 6x full-length V100 clearance before buying; `case-openframe-6gpu-mining` is the fallback.
+Each build now carries an `intent` field (its target workload) alongside `description`; `price_build.py` prints both. Cost-effectiveness is judged against each build's own intent, not against the other build.
+
+- **dual-epyc** ($3,191.29) — dual-socket EPYC 7713 (Milan), 512GB DDR4-3200, 2x Tesla V100. Intent: maximize CPU compute value for heavy multi-threaded workloads, with GPU as a secondary role. RAM is already the cheapest $/GB option in the database. The CPU is intentionally kept at the 7713 rather than downsized to the cheaper-$/core 7452: since the intent is CPU compute value, total cores at fixed socket count is what matters, and going wider to chase a better $/core figure would add board/chassis/PSU/networking cost per extra node that a per-core dollar figure ignores.
+- **gpu-epyc** ($3,821.29, revised from $5,139.61) — single-socket EPYC 7452 (Rome), 256GB DDR4-3200, 6x Tesla V100. Intent: maximize GPU throughput/VRAM; CPU and RAM only need to keep the GPUs fed. Revised from the original 7742+DDR4-2133 configuration: RAM swapped to DDR4-3200 sticks ($0.47/GB vs $3.83/GB for the old kit, same 256GB capacity, faster) and CPU downsized from the 7742 (64c/128t, $8.58/core) to the 7452 (32c/64t, $2.88/core) since neither RAM speed nor CPU core count bottlenecks GPU throughput here. Also gained a case/fans/NIC/thermal paste it was originally missing — the Phanteks case fits this ATX build too, but verify 6x full-length V100 clearance before buying; `case-openframe-6gpu-mining` is the fallback.
 
 ### Alternative parts on hand (not wired into either build by default)
 
