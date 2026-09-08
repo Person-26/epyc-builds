@@ -396,9 +396,39 @@
     "category": "gpu-cooling",
     "name": "Tesla 40mm fan shroud kit (fan included) for V100/P100/P40/K80/M40",
     "specs": "3D-printed shroud + 40x28mm blower fan, mounts directly onto the card's passive heatsink",
-    "notes": "REQUIRED, not optional: the Tesla V100 PCIe (and P100, K80) is a passively-cooled card with no onboard fan - it's designed for a server chassis with high-static-pressure front-to-back airflow. Bolted into a tower case or open frame and cooled only by ambient case fans, it will thermal-throttle within minutes. One of these kits per V100/P100/K80 card is required for reliable operation outside a proper server chassis. Not needed for the T4 (has its own blower) or for AMD Instinct MI50/MI100 (also passive, but a matching shroud kit would need separate sourcing - not covered here).",
+    "notes": "PRE-MADE ALTERNATIVE to buying the shroud and fan separately (see shroud-tesla-v100-3dprint + fan-40mm-4028-12v) - convenient if you don't have 3D printer access, but costs roughly $8 more per card than sourcing the two parts separately. REQUIRED (in one form or another), not optional: the Tesla V100 PCIe (and P100, K80) is a passively-cooled card with no onboard fan - it's designed for a server chassis with high-static-pressure front-to-back airflow. Bolted into a tower case or open frame and cooled only by ambient case fans, it will thermal-throttle within minutes.",
     "offers": [
       {"price_usd": 18.95, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/155888757925"}
+    ]
+  },
+  {
+    "id": "shroud-tesla-v100-3dprint",
+    "category": "gpu-cooling",
+    "name": "Tesla V100/P100/K80 40mm fan shroud, 3D-printed (self-print)",
+    "specs": "Mounts a 40x28mm fan directly onto the card's passive heatsink, sealing the fan-to-fin-stack path to prevent airflow bypass",
+    "notes": "STL is freely downloadable (e.g. STKN 3D Prints on Printables.com) - cost here is just filament (~$1-2 in PLA/PETG for a part this size), assuming access to a 3D printer (a library makerspace, a friend's printer, or a local print shop all count). If no printer access at all, a print-on-demand service or the pre-made fan-shroud-tesla-v100-40mm kit (~$18.95, fan included) is the fallback - expect to pay roughly $10-15 just for print-service labor on top of material cost.",
+    "offers": [
+      {"price_usd": 1, "condition": "new", "source": "self-print (free STL)", "url": "https://www.printables.com/model/1101138-nvidia-tesla-v100-sxm2-heatsink-fan-shroud-with-ma", "price_high_usd": 2}
+    ]
+  },
+  {
+    "id": "fan-40mm-4028-12v",
+    "category": "gpu-cooling",
+    "name": "40x28mm 12V ball-bearing fan (server-style, e.g. AVC DB04028B12U)",
+    "specs": "40mm diameter, 28mm depth, dual/single ball bearing, ~13,000 RPM, ~24 CFM depending on model - pairs with shroud-tesla-v100-3dprint",
+    "notes": "Standalone fan for the 3D-printed shroud, cheaper than buying the pre-made shroud+fan kit. These run loud at full speed (~50-55 dBA) since they're server-style high-RPM blowers - normal for this class of fan, and can be undervolted/PWM-limited if noise matters.",
+    "offers": [
+      {"price_usd": 9, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/PartsCollection-Bearing-Desktop-Graphic-Cards/dp/B0099WB5RW", "price_high_usd": 10}
+    ]
+  },
+  {
+    "id": "fan-arctic-p12-max",
+    "category": "fan",
+    "name": "ARCTIC P12 Max",
+    "specs": "120mm PWM, 200-3300 RPM, ~4.35mmH2O static pressure (vs. ~2.2mmH2O for the standard P12 Pro PST), fluid dynamic bearing, 0dB mode",
+    "notes": "Genuine high-static-pressure fan, roughly double the pressure rating of fan-arctic-p12-pro at the same price. Used in the Phanteks Enthoo Pro 2's dedicated 3x120mm side bracket for 'targeted cooling directly over the CPU and PCIe expansion zones' - positions high-pressure airflow right at the GPUs as a supplement to the per-card shrouds (not a replacement - even high-static-pressure fans don't fully solve airflow bypass without a sealed duct against the heatsink fins, per multiple independent sources on cooling passive datacenter GPUs). The bracket supports up to 3x120mm; only 1 is budgeted here, more could be added for further margin.",
+    "offers": [
+      {"price_usd": 10, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P12-Max-High-Performance-Controlled/dp/B09VDNKL4G"}
     ]
   }
 ]

@@ -6,7 +6,7 @@
     "PCIe SLOT BUDGET IS EXACTLY FULL: the H11DSI has 5 physical PCIe slots (2x x16 + 3x x8, per the Supermicro manual's slot table). 2x dual-slot V100 cards need 4 slot-widths, and the single-slot Quadro P1000 needs 1 more - that's all 5 slots, with nothing free. This is why the WiFi card is USB (wifi-usb-mt7921), not the PCIe GC-WIFI7 - there is no slot left for it. If a future revision adds any other PCIe card (a second NIC, a capture card, etc.), something else has to come out first - there is no spare slot to add to.",
     "POWER DELIVERY VERIFIED WORKING: the Cooler Master PSU has only 2 EPS/CPU-8pin connectors (one 4+4pin, one 8pin) - exactly enough for the two CPU sockets (JPWR2/JPWR3) with none spare. This is NOT a problem for the GPUs, though: the Tesla V100's 8-pin EPS-style input is fed via the adapter-cpu8pin-to-dual-pcie8pin cable, which takes power from two of the PSU's 5 spare PCIe 6+2pin connectors (2 per GPU, 4 of 5 used) rather than from an EPS connector - confirmed against NVIDIA's own V100 PCIe product brief. No PSU cabling shortfall.",
     "CIRCUIT CAPACITY IS TIGHT BUT WORKABLE: estimated peak draw is ~1250-1320W (2x280W CPUs + 2x250W GPUs + ~150-200W for RAM/board/drives/fans), against the 1600W PSU (healthy ~20-25% headroom) - but a standard US 15A/120V circuit is only rated for ~1440W continuous by code. This build should be fine on a dedicated 15A circuit with nothing else sharing it, but is close enough to the limit that a shared circuit or a 20A/240V circuit is the safer choice for sustained full-load compute jobs.",
-    "GPU COOLING WAS MISSING: the Tesla V100 PCIe has no onboard fan - it's a passively-cooled card built for server-chassis-grade forced airflow, and will thermal-throttle in a tower case cooled only by general case fans. Added fan-shroud-tesla-v100-40mm (qty 2, one per V100) - a 3D-printed shroud + 40mm blower that bolts directly onto each card's heatsink. The case's 6 general-purpose fans (1x120mm + 5x140mm) handle overall case airflow/CPU cooler intake, which is a separate job from this."
+    "GPU COOLING - BELT AND SUSPENDERS: the Tesla V100 PCIe has no onboard fan and will thermal-throttle without dedicated cooling. Primary fix: shroud-tesla-v100-3dprint + fan-40mm-4028-12v per card (self-printed shroud from a free STL, ~$1-2 in filament, plus a ~$9-10 standalone fan - cheaper than the pre-made fan-shroud-tesla-v100-40mm kit). Secondary/supplementary fix: swapped fan-arctic-p12-pro for fan-arctic-p12-max in the Phanteks's dedicated 3x120mm side bracket ('targeted cooling directly over the CPU and PCIe expansion zones') - genuine ~4.35mmH2O static pressure, about double the standard P12 Pro, positioned right at the GPUs. The bracket is a real Phanteks feature for exactly this, but per multiple independent sources on cooling passive datacenter GPUs, even high-static-pressure fans don't fully prevent airflow bypassing the heatsink without a sealed duct against the fins - so this supplements the shrouds, it doesn't replace them."
   ],
   "source_file": "Dual EPYC.txt",
   "items": [
@@ -18,12 +18,13 @@
     {"part_id": "ssd-pny-cs2150-1tb", "qty": 1},
     {"part_id": "hdd-hgst-4tb-hus724040ala640", "qty": 1},
     {"part_id": "case-enthoo-pro2-server", "qty": 1},
-    {"part_id": "fan-arctic-p12-pro", "qty": 1},
+    {"part_id": "fan-arctic-p12-max", "qty": 1, "note": "SWAPPED from fan-arctic-p12-pro: mounted in the Phanteks's dedicated PCIe-zone bracket for higher static pressure at the GPUs, supplementing the per-card shrouds (see integration_notes) - not a replacement for them"},
     {"part_id": "fan-arctic-p14-pro-5pack", "qty": 1},
     {"part_id": "wifi-usb-mt7921", "qty": 1, "note": "SWAPPED from wifi-gigabyte-gc-wifi7: no PCIe slot is free for a WiFi card once 2x V100 + 1x Quadro P1000 fill all 5 of the H11DSI's slots (see integration_notes). This USB adapter needs no slot, and its MT7921AU chipset has more mature in-kernel Linux support than the PCIe card's Intel BE200 anyway."},
     {"part_id": "gpu-display-quadro-p1000", "qty": 1},
     {"part_id": "gpu-compute-tesla-v100-16gb", "qty": 2},
-    {"part_id": "fan-shroud-tesla-v100-40mm", "qty": 2, "note": "one per V100 - required, see integration_notes. The V100 has no onboard fan and will thermal-throttle without this."},
+    {"part_id": "shroud-tesla-v100-3dprint", "qty": 2, "note": "one per V100, self-printed - required, see integration_notes"},
+    {"part_id": "fan-40mm-4028-12v", "qty": 2, "note": "one per shroud"},
     {"part_id": "adapter-cpu8pin-to-dual-pcie8pin", "qty": 2},
     {"part_id": "riser-pcie-8x-20cm", "qty": 0, "note": "optional, priced at $8 each if used"},
     {"part_id": "thermal-paste-noctua-nt-h2", "qty": 2, "note": "one tube per socket"}
