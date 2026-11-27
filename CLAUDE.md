@@ -27,7 +27,8 @@ is no build/lint/test suite.
 
 ```
 python3 scripts/price_build.py builds/dual-epyc.json
-python3 scripts/price_build.py builds/gpu-epyc.json
+python3 scripts/price_build.py builds/gpu-extension.json
+python3 scripts/price_build.py builds/consumer-workstation.json
 ```
 
 No build step, lint, or test suite — this is a data repo. Pure stdlib Python 3 (`json`,
@@ -48,10 +49,11 @@ No build step, lint, or test suite — this is a data repo. Pure stdlib Python 3
   don't just overwrite the number silently.
 - **`integration_notes` in a build file are load-bearing, not decorative.** They encode
   physical-buildability constraints verified against real spec sheets/manuals: PCIe slot
-  counts (e.g. the H11DSI's 5 physical slots are exactly filled — no card can be added without
-  removing one), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
+  counts (e.g. the H11DSI's 5 slots: 4 hang off CPU1, and the gpu-extension's two PLX host
+  cards occupy CPU1 Slots 2 and 4), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
   capacity against standard 15A/120V limits. When changing GPU/CPU/case line items, re-check
   whether these constraints still hold and update the notes.
 - **Passively-cooled datacenter GPUs (Tesla V100 etc.) require dedicated per-card cooling**
-  (shroud + fan) in either build — they have no onboard fan and will thermal-throttle on
+  (shroud + fan for PCIe cards; heatsink + ducted high-static-pressure fans for bare SXM2
+  modules in gpu-extension) — they have no onboard fan and will thermal-throttle on
   generic case airflow alone. Don't drop these line items when editing a GPU-heavy build.

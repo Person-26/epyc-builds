@@ -4,9 +4,9 @@
     "category": "cpu",
     "name": "AMD EPYC 7713",
     "specs": "64C/128T, Zen 3 Milan, base 2.0GHz/boost 3.675GHz, 225W TDP, 256MB L3 (not 288MB - that figure conflated L3+L2)",
-    "notes": "Corrects an earlier BOM that listed a nonexistent '7743' and mislabeled the Rome-era 7742 as 225W Milan. PRICE CORRECTED (was $460, a stale/wrong figure - multiple independent eBay searches in Sept 2026 found no working units near that price): genuine tray/locked units run $850-1350, unlocked/boxed units up to $1800.",
+    "notes": "Corrects an earlier BOM that listed a nonexistent '7743' and mislabeled the Rome-era 7742 as 225W Milan. Earlier price history: was $460 (stale/wrong), corrected Sept 2026 to $850-1350. MUST BE UNLOCKED: vendor-locked (PSB) units will not boot on the generic H11DSI/ROMED8-2T - the Sept note's 'tray/locked units' wording was a trap; price below is for unlocked, plain-7713 units. NOV 2026 RECHECK: was $850-1350. Live Nov 2026 asks (BigGo-aggregated eBay/Newegg) for unlocked CPU-only units cluster $1,095-1,520 (eBay $1,095 OBO, $1,175, $1,520 x2; Newegg OEM $1,373); AMCompute sold-estimate proxy (data through Aug) $750-900. $1000 is a realistic best-offer floor, not confirmed by direct sold data - eBay blocked direct fetches. Exclude 7713P, 7C13 rebrands, Dell/HPE-locked SKUs and board bundles. Now clearly cheaper than the 7763 ($1200+), so the standing tiebreak favours the 7713 again. Confidence: medium-low.",
     "offers": [
-      {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=AMD+EPYC+7713", "price_high_usd": 1350}
+      {"price_usd": 1000, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=AMD+EPYC+7713", "price_high_usd": 1550}
     ]
   },
   {
@@ -14,9 +14,9 @@
     "category": "cpu",
     "name": "AMD EPYC 7742",
     "specs": "64C/128T, Zen 2 Rome, 225W TDP, 256MB L3",
-    "notes": "Used in the single-socket GPU-EPYC build; superseded by the 7713 in the dual-socket revision.",
+    "notes": "Used in the former single-socket GPU-EPYC build (removed Nov 2026); superseded by the 7713 in the dual-socket revision. NOV 2026 RECHECK: was $549 (single listing). BigGo Nov 2026 eBay CPU-only unlocked asks: $625, $688, $688, $736, $749, $768; eBay.ca $925 OBO; AMCompute sold proxy $470-530 (through Aug). Exclude Dell/HPE-locked units and board combos.",
     "offers": [
-      {"price_usd": 549, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/YPD5Hu"}
+      {"price_usd": 625, "condition": "used", "source": "ebay", "url": "https://ebay.us/m/YPD5Hu", "price_high_usd": 770}
     ]
   },
   {
@@ -44,9 +44,9 @@
     "category": "ram",
     "name": "32GB DDR4-3200 PC4-25600 RDIMM ECC Registered",
     "specs": "Per-stick; used in a 16x kit for 512GB total",
-    "notes": "Replaces an earlier DDR4-2666 kit quoted at ~$2,241 (4-10x overpriced); DDR4-3200 needed for full EPYC memory bandwidth. PRICE CORRECTED (was $15-38, understated 5-8x): triangulated across SK Hynix/Samsung/HPE listings, real range is $125-320 per stick.",
+    "notes": "Replaces an earlier DDR4-2666 kit quoted at ~$2,241 (4-10x overpriced); DDR4-3200 needed for full EPYC memory bandwidth. PRICE CORRECTED (was $15-38, understated 5-8x): triangulated across SK Hynix/Samsung/HPE listings, real range is $125-320 per stick. NOV 2026 RECHECK: was $125-320; the $125 floor is no longer supported (DRAM shortage). vramglass eBay median $293 across 60 listings (-2% over 30 days, i.e. just past an Oct-Nov peak); eBay M393A4K40DB3-CWE $249.99-369.99 (incl. $335 with 18 sold and $339 OBO with 143 sold); pcserverandparts $303.99; CPU Medics refurb $419-459. 16 sticks is now ~$4,000-5,900.",
     "offers": [
-      {"price_usd": 125, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 320}
+      {"price_usd": 250, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=32GB+DDR4-3200+RDIMM", "price_high_usd": 370}
     ]
   },
   {
@@ -54,9 +54,9 @@
     "category": "ram",
     "name": "256GB Kit (8x32GB) DDR4-2133 PC4-17000R RDIMM ECC Registered",
     "specs": "2Rx4, 1.2V, 288-pin, dual-rank x4 server kit",
-    "notes": "PRICE VERIFIED ACCURATE (not an outlier - confirmed by piecemeal 8-stick math from independent used listings, which land in the same band). Live atechmemory price has drifted up to $1187.40 as of Sept 2026. IMPORTANT: after the DDR4-3200 stick price correction above, 8x DDR4-3200 sticks (~$1000-2560) is NO LONGER clearly cheaper than this kit - it may now cost the same or more. Re-check both before assuming the faster RAM is the better deal.",
+    "notes": "PRICE VERIFIED ACCURATE (not an outlier - confirmed by piecemeal 8-stick math from independent used listings, which land in the same band). NOV 2026 RECHECK: atechmemory's exact 2Rx4 kit is now $988.48 (was $981.32-1187.40); eBay Samsung 8x32GB PC4-2133P RDIMM $1,300; vramglass median $147/stick for 32GB DDR4-2133 RDIMM (~$1,176 for 8). Exclude 4Rx4 LRDIMM kits. The Sept note saying 8x DDR4-3200 was 'no longer clearly cheaper' has flipped further: 8x DDR4-3200 is now ~$2,000-2,960, so this kit is ~2-3x cheaper.",
     "offers": [
-      {"price_usd": 981.32, "condition": "new", "source": "atechmemory", "url": "https://atechmemory.com/collections/ddr4-memory-ram/products/256gb-8x32gb-ddr4-2133-rdimm-pc4-17000r-dual-rank-x4-server-kit", "price_high_usd": 1187.40}
+      {"price_usd": 988.48, "condition": "new", "source": "atechmemory", "url": "https://atechmemory.com/collections/ddr4-memory-ram/products/256gb-8x32gb-ddr4-2133-rdimm-pc4-17000r-dual-rank-x4-server-kit", "price_high_usd": 1300}
     ]
   },
   {
@@ -64,9 +64,9 @@
     "category": "cooling",
     "name": "ARCTIC Freezer 4U-M",
     "specs": "SP3/SP6/TR4/sTRX4/sWRX8 cooler, officially rated by ARCTIC for up to 350W TDP - comfortably covers every CPU in this database including the 280W 7763",
-    "notes": "SPEC CORRECTED: earlier entries here (and in epyc-7763's notes) claimed this cooler was rated ~225W and that the 280W 7763 needed the pricier Noctua NH-U12S SP3 instead. Checked ARCTIC's own product page directly - official rating is up to 350W TDP, confirmed further by a Phoronix review showing competitive temps (66-83C under load) at high TDP vs Noctua coolers. The Noctua is not required for the 7763; this cooler works for both 7713 and 7763, just running somewhat hotter (not dangerously) at 280W than at 225W. Price nudged up after verification ($53-55 was stale; Phoronix/AVADirect/Walmart/HSSL all currently show $60-75).",
+    "notes": "SPEC CORRECTED: earlier entries here (and in epyc-7763's notes) claimed this cooler was rated ~225W and that the 280W 7763 needed the pricier Noctua NH-U12S SP3 instead. Checked ARCTIC's own product page directly - official rating is up to 350W TDP, confirmed further by a Phoronix review showing competitive temps (66-83C under load) at high TDP vs Noctua coolers. The Noctua is not required for the 7763; this cooler works for both 7713 and 7763, just running somewhat hotter (not dangerously) at 280W than at 225W. Price nudged up after verification ($53-55 was stale; Phoronix/AVADirect/Walmart/HSSL all currently show $60-75). NOV 2026 RECHECK: was $60-75. Best Buy $52.99, ARCTIC's official eBay store $57.99, Klarna US lowest of 3 stores $52.99. Newegg marketplace $134.99 is an outlier. Current SKU is Rev. 2 (ACFRE00133B).",
     "offers": [
-      {"price_usd": 60, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M", "price_high_usd": 75}
+      {"price_usd": 53, "condition": "new", "source": "bestbuy/ebay(arctic store)/klarna", "url": "https://www.newegg.com/p/pl?d=ARCTIC+Freezer+4U-M", "price_high_usd": 65}
     ]
   },
   {
@@ -84,7 +84,7 @@
     "category": "psu",
     "name": "Dell 1100W 80 Plus Platinum Server Power Supply L1100E-S1 0CMPGM (lot of 2)",
     "specs": "Server PSU, requires breakout board to run standalone",
-    "notes": "Used in the 6x-V100 GPU-EPYC build; needs breakout-board adapters (see psu-breakout-hkcy).",
+    "notes": "Used in the former 6x-V100 GPU-EPYC build (removed Nov 2026); now an unused alternative - rejected for gpu-extension because it derates to ~1050W at 120V; needs breakout-board adapters (see psu-breakout-hkcy).",
     "offers": [
       {"price_usd": 40, "condition": "used", "source": "ebay", "url": "https://ebay.io/m/dci3zq", "unit": "lot of 2"}
     ]
@@ -104,9 +104,9 @@
     "category": "ssd",
     "name": "PNY CS2150 1TB M.2 NVMe",
     "specs": "PCIe 5.0 x4 Gen5 (Phison PS5031-E31T, ~10,200MB/s read); H11DSI/ROMED8-2T M.2 slots are Gen4 x4, so it runs at Gen4 speeds",
-    "notes": "PRICE TIGHTENED: the PNY CS2150 is a current (2024/2025) PCIe Gen5 drive; Amazon/Newegg/B&H/Walmart all converge near $99-105 for 1TB. The earlier $150-175 upper bound wasn't supported by any current listing for this exact drive - likely a different/older SKU or 2TB variant.",
+    "notes": "PRICE TIGHTENED: the PNY CS2150 is a current (2024/2025) PCIe Gen5 drive; Amazon/Newegg/B&H/Walmart all converge near $99-105 for 1TB. The earlier $150-175 upper bound wasn't supported by any current listing for this exact drive - likely a different/older SKU or 2TB variant. NOV 2026 RECHECK: was $99-105 (launch/2025 pricing, before the NAND shortage). Staples $234.99; Walmart $249.99 (OOS); Slickdeals Apr 2026 $134.99; the 2TB CS2150 doubled to $370 by Oct 2026 (Cloudzat). Segment: cheapest Gen5 1TB $209.99, any-1TB NVMe $139.99 (cheapestssd, Nov 23). No dated late-Nov price for this exact 1TB SKU (PCPartPicker blocked) - confidence low-medium. A Gen4 1TB (~$140) performs the same in these boards' Gen4 slots.",
     "offers": [
-      {"price_usd": 99, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/pny-1tb-cs2150-nvme-2-0/p/N82E16820177169", "price_high_usd": 105}
+      {"price_usd": 150, "condition": "new", "source": "multi-retailer", "url": "https://www.newegg.com/pny-1tb-cs2150-nvme-2-0/p/N82E16820177169", "price_high_usd": 235}
     ]
   },
   {
@@ -145,9 +145,9 @@
     "category": "fan",
     "name": "ARCTIC P14 Pro PST, 5-Pack",
     "specs": "140mm PWM, 400-2500 RPM, PST Y-cable splitter, 0 RPM below 5% PWM, fluid dynamic bearing",
-    "notes": "$22.29 is well under the typical $44-75 range for this pack; verify listing before buying.",
+    "notes": "The $22.29 Amazon price that was here is a recurring sale (multiple Slickdeals posts, and live again this Black Friday week) - grab it if it's on, but it isn't the baseline. NOV 2026 RECHECK: baseline is Amazon $31.99 list (Dealmoon/Slickdeals Jul 2025, Apr 2026), Walmart $40.99, Newegg $45.99.",
     "offers": [
-      {"price_usd": 22.29, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P14-Pro-PST-Pack/dp/B0DPX94PSL/"}
+      {"price_usd": 32, "condition": "new", "source": "amazon/newegg/walmart", "url": "https://www.amazon.com/ARCTIC-P14-Pro-PST-Pack/dp/B0DPX94PSL/", "price_high_usd": 46}
     ]
   },
   {
@@ -165,9 +165,9 @@
     "category": "wifi",
     "name": "USB WiFi 6E adapter (MT7921AU chipset, e.g. EDUP AX3000M / ALFA AWUS036AXML)",
     "specs": "Tri-band 6GHz/5GHz/2.4GHz, USB 3.0, in-kernel Linux support since kernel 5.18 (Ubuntu 22.10+/Debian 12+/Fedora 37+) - genuinely plug-and-play, no out-of-tree driver needed",
-    "notes": "SWAPPED IN for dual-epyc in place of the Gigabyte GC-WIFI7 PCIe card, which has no free slot to occupy (see that part's notes). WiFi 6E instead of 7, but MT7921AU has years of mature in-kernel Linux support, which the Intel BE200 WiFi7 chipset does not yet match - a better fit for a Linux scientific workstation regardless of the slot issue. Uses a USB port, not a PCIe slot.",
+    "notes": "SWAPPED IN for dual-epyc in place of the Gigabyte GC-WIFI7 PCIe card, which has no free slot to occupy (see that part's notes). WiFi 6E instead of 7, but MT7921AU has years of mature in-kernel Linux support, which the Intel BE200 WiFi7 chipset does not yet match - a better fit for a Linux scientific workstation regardless of the slot issue. Uses a USB port, not a PCIe slot. NOV 2026 RECHECK: EDUP AX3000M ~$21-27 (cudy.shop $20.99 is a sale; Calviora $26.99), eBay new $36.99-47.52. The $25-40 range covers EDUP/generic MT7921AU adapters only - the ALFA AWUS036AXML named above runs ~$45-70 (Getic $43-50, Data Alliance $61, Rokland $69.97). Amazon US price could not be fetched directly.",
     "offers": [
-      {"price_usd": 25, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/EDUP-Wireless-802-11AX-Tri-Band-Compatible/dp/B0CZ82RM5L", "price_high_usd": 35}
+      {"price_usd": 25, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/EDUP-Wireless-802-11AX-Tri-Band-Compatible/dp/B0CZ82RM5L", "price_high_usd": 40}
     ]
   },
   {
@@ -185,9 +185,9 @@
     "category": "gpu-display",
     "name": "MSI GeForce RTX 4060 8GB GDDR6 VENTUS 2X BLACK OC",
     "specs": "Consumer display GPU",
-    "notes": "Rejected in the dual-socket revision in favor of the Quadro P1000 (consumer GPUs rejected for this build).",
+    "notes": "Rejected in the dual-socket revision in favor of the Quadro P1000 (consumer GPUs rejected for this build). NOV 2026 RECHECK: was $250 new (single eBay link). gpudojo: Amazon new $442.99, eBay used from $323.99, eBay weekly range $230-350 (Aug-Nov); NVIDIA marketplace $363.22; Walmart $293 (OOS). Altex $279.99 this week is a Black Friday sale. Confidence medium-low; part is rejected/not counted as a GPU of choice anyway.",
     "offers": [
-      {"price_usd": 250, "condition": "new", "source": "ebay", "url": "https://ebay.us/m/3zeV59"}
+      {"price_usd": 300, "condition": "new", "source": "amazon/retail", "url": "https://ebay.us/m/3zeV59", "price_high_usd": 445}
     ]
   },
   {
@@ -195,9 +195,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla V100 16GB PCIe",
     "specs": "1:2 FP64 (~7-7.8 TFLOPS) + tensor cores; Volta dropped in CUDA 13, so requires CUDA 12.x",
-    "notes": "PRICE CORRECTED (was $320-420, now too high): live eBay listings and the gpupoet aggregator (93 listings) cluster $230-390 - the market has softened.",
+    "notes": "PRICE CORRECTED (was $320-420, now too high): live eBay listings and the gpupoet aggregator (93 listings) cluster $230-390 - the market has softened. NOV 2026 RECHECK: was $230-390 (market has firmed up again). gpupoet: 42 PCIe listings, used $299-504, median ~$457; vramglass: 13 eBay listings $289-515, median $454, +16.7%/30d; pcpartvalue: 3 sales $300-350 (Oct). Exclude SXM2 modules (incl. SXM2-on-PCIe-adapter listings), lots, water-cooling kits.",
     "offers": [
-      {"price_usd": 230, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+16GB+PCIe", "price_high_usd": 390, "spec_sheet": "https://en.wikipedia.org/wiki/Nvidia_Volta"}
+      {"price_usd": 300, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+16GB+PCIe", "price_high_usd": 460, "spec_sheet": "https://en.wikipedia.org/wiki/Nvidia_Volta"}
     ]
   },
   {
@@ -225,9 +225,9 @@
     "category": "cpu",
     "name": "AMD EPYC 7763",
     "specs": "64C/128T, Zen 3 Milan, 280W TDP, 2.45GHz base/3.5GHz boost, 256MB L3",
-    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. COOLING CORRECTED: earlier notes here claimed 280W exceeded the ARCTIC 4U-M's rating and required the Noctua NH-U12S SP3 - checked ARCTIC's spec page directly, the 4U-M is rated for up to 350W, so it handles the 7763 fine (just runs somewhat hotter than at 225W, not dangerously). The Noctua is a fine alternative but not required. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1500 (rebrand/unlocked-firmware variants like 7J13/7C13/7Y83 run separately, up to $1800+, and are a distinct SKU, not a plain 7763). See dual-epyc.json's epyc-7713 line for the standing purchase-time rule: since both use the same ARCTIC cooler now, simply buy whichever CPU is cheaper.",
+    "notes": "Higher-clock, top-bin Milan alternative to the 7713 at the same core count. COOLING CORRECTED: earlier notes here claimed 280W exceeded the ARCTIC 4U-M's rating and required the Noctua NH-U12S SP3 - checked ARCTIC's spec page directly, the 4U-M is rated for up to 350W, so it handles the 7763 fine (just runs somewhat hotter than at 225W, not dangerously). The Noctua is a fine alternative but not required. PRICE CORRECTED TWICE: an initial $1200-1340 figure (from a single listing) was corrected too far down to $450-950 (based on a listing later identified as non-working/'parts only'); re-verified genuine working tray/locked units run $850-1500 (rebrand/unlocked-firmware variants like 7J13/7C13/7Y83 run separately, up to $1800+, and are a distinct SKU, not a plain 7763). See dual-epyc.json's epyc-7713 line for the standing purchase-time rule: since both use the same ARCTIC cooler now, simply buy whichever CPU is cheaper. NOV 2026 RECHECK: was $850-1500. BigGo Nov 2026 eBay plain-7763 asks $1,890-1,899 (unlocked); eBay $1,779 OBO (Jan 2026); Newegg refurb $2,215; AMCompute sold proxy $950-1,200 and up ~25% YoY (through Aug). Heavy rebrand noise (7J13/7B13/7T83/7R13/ES) excluded. Now clearly pricier than the 7713 ($1000-1550), so per the standing rule dual-epyc swapped back to the 7713. Confidence: medium-low.",
     "offers": [
-      {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 1500}
+      {"price_usd": 1200, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=epyc+7763", "price_high_usd": 1900}
     ]
   },
   {
@@ -235,9 +235,9 @@
     "category": "cpu",
     "name": "AMD EPYC 7452",
     "specs": "32C/64T, Zen 2 Rome, ~155-180W TDP, 2.35GHz base/3.35GHz boost, 128MB L3",
-    "notes": "Cheaper, lower-core alternative in the same Rome generation as the 7742. Well within the ARCTIC 4U-M's 225W rating. IMPORTANT COMPATIBILITY FLAG: the $92-120 price is for Dell-locked (OEM vendor-locked) units only, which will NOT boot in a generic motherboard like the H11DSI/ROMED8-2T used in this database. For a usable, unlocked chip, budget $145-440 instead.",
+    "notes": "Cheaper, lower-core alternative in the same Rome generation as the 7742. Well within the ARCTIC 4U-M's 225W rating. IMPORTANT COMPATIBILITY FLAG: $80-125 listings that are Dell-labelled or don't state lock status are Dell-locked (OEM vendor-locked) units, which will NOT boot in a generic motherboard like the H11DSI/ROMED8-2T used in this database. For a usable, unlocked chip, budget $145-315. NOV 2026 RECHECK: high end lowered from $440 (no unlocked unit is listed near it any more). Unlocked asks: eBay $125.36, $249; AliExpress $180; Newegg refurb $232; Newegg 'No VENDOR LOCK' used $312.40; The Server Store $236.99 (OOS).",
     "offers": [
-      {"price_usd": 145, "condition": "used, unlocked", "source": "ebay", "url": "https://www.ebay.com/itm/335304691563", "price_high_usd": 440}
+      {"price_usd": 145, "condition": "used, unlocked", "source": "ebay", "url": "https://www.ebay.com/itm/335304691563", "price_high_usd": 315}
     ]
   },
   {
@@ -245,9 +245,9 @@
     "category": "cpu",
     "name": "AMD EPYC 7443",
     "specs": "24C/48T, Zen 3 Milan, 200W TDP, 2.85GHz base/~4.0GHz boost, 128MB L3",
-    "notes": "Fewer cores than the 7713 but higher clocks; newer Milan generation. Fits the ARCTIC 4U-M's 225W rating. Price verified accurate ($255-290 confirmed across multiple listings).",
+    "notes": "Fewer cores than the 7713 but higher clocks; newer Milan generation. Fits the ARCTIC 4U-M's 225W rating. NOV 2026 RECHECK: was $268-269 (a single-point range). BigGo Nov 2026 eBay non-P asks $219 (unlocked) and $239.95 x4; Newegg refurb $260; Newegg used unlocked $360-392 (high outliers); AMCompute sold proxy $290-370. Exclude 7443P, Cisco-locked units, lots and combos.",
     "offers": [
-      {"price_usd": 268, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/175317002791", "price_high_usd": 269}
+      {"price_usd": 240, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/itm/175317002791", "price_high_usd": 300}
     ]
   },
   {
@@ -255,9 +255,9 @@
     "category": "ram",
     "name": "32GB DDR4-2933 RDIMM ECC (2Rx4, PC4-23400)",
     "specs": "Per-stick; mid price/speed point between the DDR4-2133 kit and the DDR4-3200 sticks",
-    "notes": "EPYC 7002/7003 + H11DSI/ROMED8-2T both support up to 3200, so this runs downclocked. PRICE CORRECTED (was $60-180, floor unsupported by any current listing found): genuine 2Rx4 PC4-23400 sticks (Dell/HPE-branded) run $180-270; nothing under ~$150-180 turned up in fresh searches.",
+    "notes": "EPYC 7002/7003 + H11DSI/ROMED8-2T both support up to 3200, so this runs downclocked. PRICE CORRECTED (was $60-180, floor unsupported by any current listing found): genuine 2Rx4 PC4-23400 sticks (Dell/HPE-branded) run $180-270; nothing under ~$150-180 turned up in fresh searches. NOV 2026 RECHECK: low end unchanged; high end raised from $270. eBay PC4-2933Y 2Rx4: $169-270 (Micron sold $169.99 in Aug); datacenterdisk $286-293 (Nov 27); PCSP refurb $279.99.",
     "offers": [
-      {"price_usd": 180, "condition": "used", "source": "ebay/amazon", "url": "https://www.amazon.com/NEMIX-DDR4-2933-PC4-23400-Registered-Memory/dp/B07TYG7NTY", "price_high_usd": 270}
+      {"price_usd": 180, "condition": "used", "source": "ebay/amazon", "url": "https://www.amazon.com/NEMIX-DDR4-2933-PC4-23400-Registered-Memory/dp/B07TYG7NTY", "price_high_usd": 290}
     ]
   },
   {
@@ -265,9 +265,9 @@
     "category": "cooling",
     "name": "Noctua NH-U12S TR4-SP3",
     "specs": "SP3-socket 120mm cooler, premium-grade, suitable for higher-TDP EPYC/Threadripper",
-    "notes": "Correct SKU is the TR4-SP3 variant, not the DX-3647 (that one is for Intel LGA3647) — do not order the wrong one. NOT required for the 7763 as earlier notes claimed - the cheaper ARCTIC 4U-M (cooler-arctic-4u-m) is officially rated up to 350W and covers it. Only worth it if going even higher (e.g. a 7773X at 280W+ needing lower noise/better headroom) or as a personal preference.",
+    "notes": "Correct SKU is the TR4-SP3 variant, not the DX-3647 (that one is for Intel LGA3647) — do not order the wrong one. NOT required for the 7763 as earlier notes claimed - the cheaper ARCTIC 4U-M (cooler-arctic-4u-m) is officially rated up to 350W and covers it. Only worth it if going even higher (e.g. a 7773X at 280W+ needing lower noise/better headroom) or as a personal preference. NOV 2026 RECHECK: was $80-90. Noctua now lists the TR4-SP3 variant as DISCONTINUED - prices reflect remaining stock and may climb. Newegg $99.95 and $125.19; Amazon $99.95-119.99 (Pangoly/PCPartPicker); AVADirect $129.52-130.05.",
     "offers": [
-      {"price_usd": 80, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/noctua-nh-u12s-tr4-sp3-premium-grade-120mm-cpu-cooler-for-amd-tr4-sp3/p/13C-0005-00141", "price_high_usd": 90}
+      {"price_usd": 100, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/noctua-nh-u12s-tr4-sp3-premium-grade-120mm-cpu-cooler-for-amd-tr4-sp3/p/13C-0005-00141", "price_high_usd": 125}
     ]
   },
   {
@@ -275,9 +275,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla V100 32GB PCIe",
     "specs": "Volta, 1:2 FP64, double the VRAM of the 16GB model; requires CUDA 12.x (Volta dropped in CUDA 13)",
-    "notes": null,
+    "notes": "NOV 2026 RECHECK: was $618-719 (and priced from a single eBay item URL, now a search URL). gpudojo lowest eBay offer climbed $625 (Sep 1) -> $855 (Oct 30) -> $1,039 (Nov 13) -> $1,099 (Nov 27); gpupoet: 31 used PCIe cards $949-1,474, median $1,242; vramglass median $1,378, +44%/30d; pcpartvalue 3 sales $775-869 (Oct). Market still moving fast - re-check before buying.",
     "offers": [
-      {"price_usd": 618, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/itm/402792832940", "price_high_usd": 719}
+      {"price_usd": 950, "condition": "used/refurb", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=Tesla+V100+32GB+PCIe", "price_high_usd": 1300}
     ]
   },
   {
@@ -285,9 +285,9 @@
     "category": "gpu-compute",
     "name": "Nvidia RTX 3090 24GB",
     "specs": "Consumer Ampere, GDDR6X, no ECC, no NVLink/SXM compute features",
-    "notes": "As of Sept 2026 the used RTX 3090 market price ($1,050-1,680) is HIGHER than a used Tesla V100 32GB ($618-719) despite being consumer-grade and lacking ECC/passive rackmount cooling — the 'cheaper consumer GPU' assumption does not currently hold; V100 32GB is the better $/GB and $/compute-class choice right now.",
+    "notes": "As of Nov 2026 the used RTX 3090 market price ($1,550-2,000) is HIGHER than a used Tesla V100 32GB ($950-1,300) despite being consumer-grade and lacking ECC/passive rackmount cooling - the 'cheaper consumer GPU' assumption does not currently hold; V100 32GB is the better $/GB and $/compute-class choice. Sept 2026 figures were $1,050-1,680 vs $618-719. NOV 2026 RECHECK: resaleprices: avg $1,706, median $1,699, fair $1,629-1,769 across 287 listings, +30.9%/90d; gpudojo eBay ask median $2,000 (IQR $1,916-2,260), cheapest $1,300 (flagged possible VRAM issue - excluded); listing counts falling (88 -> 59 since mid-Oct). Asks, not sold prices.",
     "offers": [
-      {"price_usd": 1050, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3090-24gb", "price_high_usd": 1680}
+      {"price_usd": 1550, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3090-24gb", "price_high_usd": 2000}
     ]
   },
   {
@@ -295,7 +295,7 @@
     "category": "psu",
     "name": "EVGA SuperNOVA 1600 P2/P+, 1600W 80+ Platinum, fully modular",
     "specs": "Single-unit alternative to the dual Dell 1100W setup (2200W combined)",
-    "notes": "Check total system draw before downsizing: 6x V100 @ ~250W = 1500W alone, plus CPU/mobo/drives, may be marginal for the 6-GPU GPU-EPYC build. The dual-Dell-1100W setup has more headroom.",
+    "notes": "Check total system draw before downsizing: 6x V100 @ ~250W = 1500W alone, plus CPU/mobo/drives, may be marginal for the former 6-GPU GPU-EPYC build (removed Nov 2026). The dual-Dell-1100W setup has more headroom. NOV 2026 RECHECK: COULD NOT RE-VERIFY the $270 open-box offer (Newegg blocked fetches; the P2 is discontinued). Used eBay asks $219.99-349.97, refurb $420 (harddiskdirect); new P+ ~$371 at CDW. Treat ~$200-300 used/open-box and ~$370+ new as the rough current picture and re-check manually before relying on this part.",
     "offers": [
       {"price_usd": 270, "condition": "open-box", "source": "newegg", "url": "https://www.newegg.com/evga-atx12v-eps12v-1600-w-80-plus-platinum-certified-power-supply-220-p2-1600-x1/p/N82E16817438037R"},
       {"price_usd": 350, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/evga-supernova-1600-p-atx12v-eps12v-1600-w-80-plus-platinum-certified-power-supply-220-pp-1600-x1/p/N82E16817438232"}
@@ -306,7 +306,7 @@
     "category": "case",
     "name": "Open-air 6-GPU compute chassis frame",
     "specs": "Steel/aluminum open frame, ATX/mATX motherboard support, holds 6 GPUs via risers, dual PSU mounting, stackable",
-    "notes": "PROMOTED TO DEFAULT for the GPU-EPYC build: the ROMED8-2T has only 7 physical PCIe slots, and 6 dual-slot V100 cards need 12 slot-widths of clearance, so the GPUs must be relocated off the board via risers regardless of case - that's why 6 riser cables are already in this build. The Phanteks Enthoo Pro 2's built-in GPU support is a single vertical mount (up to 3-slot width), not a 6-card layout, so it was never actually a fit for this build; this open frame is designed for exactly this riser-mounted multi-GPU layout. Needs 5 more riser cables (1 already in the database) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
+    "notes": "Was the default for the former GPU-EPYC build (removed Nov 2026; gpu-extension uses frame-openframe-8gpu-steel instead): the ROMED8-2T has only 7 physical PCIe slots, and 6 dual-slot V100 cards need 12 slot-widths of clearance, so the GPUs must be relocated off the board via risers regardless of case - that's why 6 riser cables are already in this build. The Phanteks Enthoo Pro 2's built-in GPU support is a single vertical mount (up to 3-slot width), not a 6-card layout, so it was never actually a fit for this build; this open frame is designed for exactly this riser-mounted multi-GPU layout. Needs 5 more riser cables (1 already in the database) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
     "offers": [
       {"price_usd": 40, "condition": "new", "source": "ebay/amazon", "url": "https://www.ebay.com/p/25004560574", "price_high_usd": 90}
     ]
@@ -316,7 +316,7 @@
     "category": "network",
     "name": "Intel X540-T2",
     "specs": "Dual-port RJ-45, 10GBase-T, PCIe x8",
-    "notes": "Confirm a free x8/x4 slot remains after populating GPU slots, especially on the 6-GPU GPU-EPYC build. $70 matches third-party clone/compatible cards using the same Intel X540 chipset (NICGIGA, 10Gtek); a genuine Intel-branded unit runs closer to $75-80 and is increasingly NOS/scarce.",
+    "notes": "Confirm a free x8/x4 slot remains after populating GPU slots, (the 6-GPU GPU-EPYC build it was wired into was removed Nov 2026). $70 matches third-party clone/compatible cards using the same Intel X540 chipset (NICGIGA, 10Gtek); a genuine Intel-branded unit runs closer to $75-80 and is increasingly NOS/scarce. NOV 2026 RECHECK: $70 unchanged (clone/compatible range ~$49-75: 10Gtek store $49, SFPCables $49, Newegg 10Gtek ~$74). Genuine Intel now runs ~$80-90 new (Newegg $79.89-105, eBay ~$89.99), slightly above the Sept $75-80 figure.",
     "offers": [
       {"price_usd": 70, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/157549322772"}
     ]
@@ -336,7 +336,7 @@
     "category": "power-cable",
     "name": "Molex-to-SATA power splitter/adapter cable (3-pack)",
     "specs": "Fallback SATA power source for the HDD if the PSU breakout board doesn't already include one",
-    "notes": "The HKCY-style Dell PSU breakout board typically includes a SATA-to-Molex cable in the box already — confirm before buying this separately.",
+    "notes": "The HKCY-style Dell PSU breakout board typically includes a SATA-to-Molex cable in the box already — confirm before buying this separately. NOV 2026 RECHECK: NOT re-verified at Amazon (the cited Cable Matters listing showed no price; out of stock on Cable Matters' own site). Newegg 3-packs $10.99-19.99, eBay $16.22 - the realistic range may now be ~$11-16; left unchanged pending an Amazon check.",
     "offers": [
       {"price_usd": 6, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/Cable-Matters-3-Pack-Y-Cable-Adapter/dp/B00VJ9V8NY", "price_high_usd": 10}
     ]
@@ -346,9 +346,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla P100 16GB PCIe",
     "specs": "Pascal, HBM2 @ ~732GB/s, FP64 ~4.7 TFLOPS (1:2 ratio with FP32, strong for the price), FP32 ~9.3 TFLOPS, no tensor cores, 250W, passive dual-slot PCIe",
-    "notes": "EOL (2016) but Pascal is not yet dropped from CUDA 12.x. Price widened after verification: well-worn/bare units run $80-150, tested units run up to $220-295.",
+    "notes": "EOL (2016) but Pascal is not yet dropped from CUDA 12.x. NOV 2026 RECHECK: was $80-220 (Sept note: 'well-worn/bare units $80-150'). gpudojo lowest eBay offer rose ~$80 (mid-Sept) -> $120 (Oct 2) -> $177 (Nov 6) -> $220 (Nov 13) -> $274 (Nov 20-27); gpupoet: 29 used 16GB PCIe cards $188-356, median $279. More than doubled.",
     "offers": [
-      {"price_usd": 80, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+p100+16gb", "price_high_usd": 220}
+      {"price_usd": 190, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+p100+16gb", "price_high_usd": 330}
     ]
   },
   {
@@ -356,9 +356,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla T4 16GB PCIe",
     "specs": "Turing, GDDR6 @ 320GB/s, FP32 ~8.1 TFLOPS, FP16 tensor ~65 TFLOPS, INT8 ~130 TOPS, FP64 very weak (~0.25 TFLOPS), 70W single-slot low-profile, no external power connector",
-    "notes": "Inference-focused, not for FP64/HPC work; very low power and dense, fully supported on CUDA 12.x.",
+    "notes": "Inference-focused, not for FP64/HPC work; very low power and dense, fully supported on CUDA 12.x. NOV 2026 RECHECK: low end raised from $425. gpudojo lowest eBay $480 (Nov 27), ask median $665; gpupoet 23 used $479-1,399, median $599; pcpartvalue 4 sales $420-508, median $479 (Oct). Ignore $120-162 'new' T4 offers on Amazon/Newegg - mislinked/bogus.",
     "offers": [
-      {"price_usd": 425, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+t4+16gb", "price_high_usd": 700}
+      {"price_usd": 475, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=nvidia+tesla+t4+16gb", "price_high_usd": 700}
     ]
   },
   {
@@ -376,9 +376,9 @@
     "category": "gpu-compute",
     "name": "AMD Instinct MI50 32GB",
     "specs": "Vega 20 (GCN 5.1), HBM2 @ 1024GB/s, FP64 ~6.7 TFLOPS, FP32 ~13.1 TFLOPS (strong 1:2 FP64:FP32 ratio), 300W, standard PCIe 4.0 x16 dual-slot",
-    "notes": "PRICE CORRECTED (was $270-380, understated - fresh eBay listings triangulate to $540-660). Plugs directly into standard EPYC PCIe motherboards (H11DSI/ROMED8-2T). Uses ROCm, not CUDA; ROCm support for Vega/GFX906 is reduced/community-maintained in newer releases, so pin an older ROCm version. No longer the clear best $/TFLOPS-FP64 pick at this corrected price - re-compare against V100 16GB and P100.",
+    "notes": "Plugs directly into standard EPYC PCIe motherboards (H11DSI/ROMED8-2T). Uses ROCm, not CUDA; ROCm support for Vega/GFX906 is reduced/community-maintained in newer releases, so pin an older ROCm version. Not the clear best $/TFLOPS-FP64 pick - re-compare against V100 16GB and P100. Price history: $270-380 (understated) -> $540-660 (Sept 2026). NOV 2026 RECHECK: vramglass eBay median $849, range $630-900 (only 3 listings); openclawdc eBay asks $600-830 (late Sept); amcompute sold $500-540 (through Aug); the 16GB MI50 also jumped ~$190 -> $299 Oct-Nov on gpudojo. Thin sample - confidence low-medium. Watch for 16GB cards and unverified cheap 'new' Chinese listings.",
     "offers": [
-      {"price_usd": 540, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi50+32gb", "price_high_usd": 660}
+      {"price_usd": 600, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi50+32gb", "price_high_usd": 850}
     ]
   },
   {
@@ -386,9 +386,9 @@
     "category": "gpu-compute",
     "name": "AMD Instinct MI100 32GB",
     "specs": "CDNA1 (Arcturus), 7nm, HBM2 @ 1229GB/s, FP64 ~11.5 TFLOPS, strong matrix/tensor throughput, ~300W, standard PCIe 4.0 x16 dual-slot",
-    "notes": "Standard PCIe, fits a normal EPYC tower. ROCm, not CUDA; CDNA1 is officially supported on current ROCm releases (better supported than MI50). Good mid-tier HPC/FP64 pick. PRICE WIDENED: the original $1170-1180 was a suspiciously narrow band (likely a single listing); GPUDojo aggregator confirms used from $999, new from $1330.",
+    "notes": "Standard PCIe, fits a normal EPYC tower. ROCm, not CUDA; CDNA1 is officially supported on current ROCm releases (better supported than MI50). Good mid-tier HPC/FP64 pick. Price history: $1170-1180 (single listing) -> $999-1330 (Sept 2026). NOV 2026 RECHECK: gpudojo lowest eBay offer jumped $880-999 (Jul-early Oct) -> $1,299 (Oct 9, still $1,299 Nov 27); vramglass eBay median $1,494; older pcpartvalue sales $900-1,003 (pre-jump). No Newegg new offer since Oct 9, so the Sept '$1330 new' figure is stale.",
     "offers": [
-      {"price_usd": 999, "condition": "used", "source": "ebay/gpudojo", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1330}
+      {"price_usd": 1250, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=amd+instinct+mi100+32gb", "price_high_usd": 1500}
     ]
   },
   {
@@ -426,9 +426,9 @@
     "category": "fan",
     "name": "ARCTIC P12 Max",
     "specs": "120mm PWM, 200-3300 RPM, ~4.35mmH2O static pressure (vs. ~2.2mmH2O for the standard P12 Pro PST), fluid dynamic bearing, 0dB mode",
-    "notes": "Genuine high-static-pressure fan, roughly double the pressure rating of fan-arctic-p12-pro at the same price. Used in the Phanteks Enthoo Pro 2's dedicated 3x120mm side bracket for 'targeted cooling directly over the CPU and PCIe expansion zones' - positions high-pressure airflow right at the GPUs as a supplement to the per-card shrouds (not a replacement - even high-static-pressure fans don't fully solve airflow bypass without a sealed duct against the heatsink fins, per multiple independent sources on cooling passive datacenter GPUs). The bracket supports up to 3x120mm; only 1 is budgeted here, more could be added for further margin.",
+    "notes": "Genuine high-static-pressure fan, roughly double the pressure rating of fan-arctic-p12-pro at the same price. Used in the Phanteks Enthoo Pro 2's dedicated 3x120mm side bracket for 'targeted cooling directly over the CPU and PCIe expansion zones' - positions high-pressure airflow right at the GPUs as a supplement to the per-card shrouds (not a replacement - even high-static-pressure fans don't fully solve airflow bypass without a sealed duct against the heatsink fins, per multiple independent sources on cooling passive datacenter GPUs). The bracket supports up to 3x120mm; only 1 is budgeted here, more could be added for further margin. NOV 2026 RECHECK: added a range: Klarna US offers $9.99-18.99; Amazon white single $14.49 (black single currently unavailable/no price); launch MSRP $12.99. $10 is the floor, not typical; Amazon stock is spotty.",
     "offers": [
-      {"price_usd": 10, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P12-Max-High-Performance-Controlled/dp/B09VDNKL4G"}
+      {"price_usd": 10, "condition": "new", "source": "amazon", "url": "https://www.amazon.com/ARCTIC-P12-Max-High-Performance-Controlled/dp/B09VDNKL4G", "price_high_usd": 15}
     ]
   },
   {
@@ -436,9 +436,9 @@
     "category": "gpu-compute",
     "name": "Nvidia GeForce RTX 3060 12GB",
     "specs": "Ampere (GA106), 12GB GDDR6 @ 360GB/s (192-bit bus), FP32 ~12.7 TFLOPS, FP64 negligible (~0.2 TFLOPS, standard 1:64 consumer ratio - not an FP64/HPC part), 170W TDP, dual-slot, one 8-pin (some AIB variants use 12VHPWR)",
-    "notes": "Non-FP64 consumer GPU: cheapest usable 12GB card for local-LLM inference/dev at modest speed, good $/GB. Fully supported on current drivers/CUDA 12.x. No FP64/HPC value - contrast with the Tesla V100 entries elsewhere in this database, which trade consumer throughput for real FP64 compute.",
+    "notes": "Non-FP64 consumer GPU: cheapest usable 12GB card for local-LLM inference/dev at modest speed, good $/GB. Fully supported on current drivers/CUDA 12.x. No FP64/HPC value - contrast with the Tesla V100 entries elsewhere in this database, which trade consumer throughput for real FP64 compute. NOV 2026 RECHECK: was $260-280. resaleprices 12GB: avg/median $360, fair $347-373 across 299 listings, +25.3%/90d; gpudojo cheapest eBay used $340, typical ask $420 incl. shipping, Amazon used $390, Newegg new $460; Jawa used $389.99-400. Steady 90-day climb (2026 relaunch/supply shortage), not a Black Friday effect.",
     "offers": [
-      {"price_usd": 260, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3060-12gb", "price_high_usd": 280}
+      {"price_usd": 340, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-3060-12gb", "price_high_usd": 400}
     ]
   },
   {
@@ -446,9 +446,9 @@
     "category": "gpu-compute",
     "name": "Nvidia GeForce RTX 4060 Ti 16GB",
     "specs": "Ada Lovelace (AD106), 16GB GDDR6 @ 288GB/s (128-bit bus - bandwidth-limited relative to VRAM size), FP32 ~22.1 TFLOPS, FP64 negligible (~0.34 TFLOPS, 1:64 ratio), 165W TDP, dual-slot, single 8-pin",
-    "notes": "Best VRAM-per-dollar in the 16GB consumer tier - fits larger quantized LLMs than the 3060/4070, though the narrow 128-bit bus caps bandwidth well below the 4070. CAUTION: the far more common 8GB variant shares the same product name and is frequently cross-listed/mislabeled as this 16GB SKU - confirm VRAM capacity explicitly before buying. Fully supported CUDA 12.x.",
+    "notes": "Best VRAM-per-dollar in the 16GB consumer tier - fits larger quantized LLMs than the 3060/4070, though the narrow 128-bit bus caps bandwidth well below the 4070. CAUTION: the far more common 8GB variant shares the same product name and is frequently cross-listed/mislabeled as this 16GB SKU - confirm VRAM capacity explicitly before buying. Fully supported CUDA 12.x. NOV 2026 RECHECK: was $270-650 - $650 is now the floor. resaleprices: avg $699, median $700, fair $680-720 (39 listings, +39.8%/90d, 90-day low $500), sampled titles all confirmed 16GB; gpudojo lowest used eBay $675, Amazon new $763.99. Thin pool - the 8GB mislabeling caution still applies.",
     "offers": [
-      {"price_usd": 270, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4060-ti-16gb", "price_high_usd": 650}
+      {"price_usd": 650, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4060-ti-16gb", "price_high_usd": 760}
     ]
   },
   {
@@ -456,9 +456,9 @@
     "category": "gpu-compute",
     "name": "Nvidia GeForce RTX 4070 12GB",
     "specs": "Ada Lovelace (AD104), 12GB GDDR6X @ 504GB/s (192-bit bus), FP32 ~29 TFLOPS, FP64 negligible (~0.45 TFLOPS, 1:64 ratio), 200W TDP, dual/triple-slot depending on AIB, single 8-pin or 12VHPWR",
-    "notes": "Best raw FP32 throughput and memory bandwidth of the consumer GPU tier in this database, at the cost of less VRAM headroom than the 4060 Ti 16GB. Fully supported CUDA 12.x. Good middle ground: faster than the 3060, more bandwidth than the 4060 Ti 16GB.",
+    "notes": "Best raw FP32 throughput and memory bandwidth of the consumer GPU tier in this database, at the cost of less VRAM headroom than the 4060 Ti 16GB. Fully supported CUDA 12.x. Good middle ground: faster than the 3060, more bandwidth than the 4060 Ti 16GB. NOV 2026 RECHECK: was $430-570. resaleprices (non-Super/Ti): avg $671, median $670, fair $643-697 (97 listings, +31.2%/90d; flags a recent 30-day spike); gpudojo cheapest eBay used $650, Amazon used $779.99, new from $900.",
     "offers": [
-      {"price_usd": 430, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4070", "price_high_usd": 570}
+      {"price_usd": 640, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-4070", "price_high_usd": 750}
     ]
   },
   {
@@ -466,9 +466,9 @@
     "category": "gpu-compute",
     "name": "Nvidia Tesla P4 8GB",
     "specs": "Pascal, 8GB GDDR5 @ 192GB/s, FP32 ~5.5 TFLOPS, FP64 very weak (~0.18 TFLOPS, 1:32 Pascal ratio), INT8 ~22 TOPS (its actual design target), 75W TDP, single-slot, passive/no onboard fan, no external power connector (bus-power only)",
-    "notes": "EOL FLAG: Pascal architecture is deprecated starting CUDA 13 - CUDA 12.x is the last toolkit branch with full support, so treat this as a last-call part, not a long-term investment (same caveat as this database's Tesla K80 entry, though Pascal is not as thoroughly dead as Kepler). Cheapest inference card in the database by far. Passive cooling like the V100/P100 entries - needs a dedicated shroud/fan if used outside a server chassis.",
+    "notes": "EOL FLAG: Pascal architecture is deprecated starting CUDA 13 - CUDA 12.x is the last toolkit branch with full support, so treat this as a last-call part, not a long-term investment (same caveat as this database's Tesla K80 entry, though Pascal is not as thoroughly dead as Kepler). Cheapest inference card in the database by far. Passive cooling like the V100/P100 entries - needs a dedicated shroud/fan if used outside a server chassis. NOV 2026 RECHECK: was $70-200. gpudojo weekly lowest eBay $100-198 (Aug-Nov), $110 on Nov 27; pcpartvalue 4 sales median $136, IQR $113-148 (Oct); eBay asks mostly $105-160. No evidence of $70 cards now.",
     "offers": [
-      {"price_usd": 70, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/tesla-p4", "price_high_usd": 200}
+      {"price_usd": 100, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/tesla-p4", "price_high_usd": 170}
     ]
   },
   {
@@ -476,9 +476,9 @@
     "category": "gpu-compute",
     "name": "Nvidia RTX A4000 16GB",
     "specs": "Ampere (GA104), 16GB GDDR6 with ECC @ 448GB/s, FP32 ~19.2 TFLOPS, FP64 weak (~0.3 TFLOPS, 1:64 ratio - workstation Ampere doesn't get datacenter-class 1:2 FP64), 140W TDP, single-slot, single 6-pin PCIe power connector, blower-style self-contained cooler",
-    "notes": "Best $/GB with ECC VRAM in the inference-class tier, and the easiest of this database's datacenter/workstation cards to physically integrate - single-slot, blower-cooled (no shroud needed), light 140W/single-6-pin power draw. Fully supported CUDA 12.x, no EOL flag.",
+    "notes": "Best $/GB with ECC VRAM in the inference-class tier, and the easiest of this database's datacenter/workstation cards to physically integrate - single-slot, blower-cooled (no shroud needed), light 140W/single-6-pin power draw. Fully supported CUDA 12.x, no EOL flag. NOV 2026 RECHECK: was $800-850. gpudojo lowest eBay flat at $850 since Aug 21, ask median $1,166 (IQR $1,032-1,517, 27 listings); pcpartvalue 2 sales $899-930 (Sep). $850 is the floor, not typical.",
     "offers": [
-      {"price_usd": 800, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-a4000", "price_high_usd": 850}
+      {"price_usd": 850, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/rtx-a4000", "price_high_usd": 1100}
     ]
   },
   {
@@ -486,7 +486,7 @@
     "category": "gpu-compute",
     "name": "Nvidia RTX A5000 24GB",
     "specs": "Ampere (GA102), 24GB GDDR6 with ECC @ 768GB/s, FP32 ~27.8 TFLOPS, FP64 weak (~0.43 TFLOPS, 1:64 ratio), ~222 TFLOPS tensor (sparsity), 230W TDP, dual-slot, blower cooler",
-    "notes": "PRICED ABOVE THIS DATABASE'S COST-EFFECTIVENESS BAR: at $2000+ used, a single card eats a large fraction of the repo's $10k build cap for 24GB, when the existing Tesla V100 32GB entry (gpu-compute-tesla-v100-32gb, $618-719) already offers more VRAM for a third the price - trading Ampere/RT-core features for real FP64 compute. Listed for completeness/comparison; not wired into any build by default.",
+    "notes": "PRICED ABOVE THIS DATABASE'S COST-EFFECTIVENESS BAR: at $2000+ used, a single card eats a large fraction of the repo's $10k build cap for 24GB, when the existing Tesla V100 32GB entry (gpu-compute-tesla-v100-32gb, $950-1300 as of Nov 2026) offers more VRAM for roughly half the price - trading Ampere/RT-core features for real FP64 compute. Listed for completeness/comparison; not wired into any build by default. NOV 2026 RECHECK: price unchanged. pcpartvalue 10 sales median $2,048 (range $1,600-2,499, Sep); gpudojo lowest eBay $1,975-2,500 Jul-Nov ($2,250 Nov 27); gpupoet US/GB used $2,100-2,885. V100 32GB comparison reworded (it rose from $618-719, so 'a third the price' no longer holds).",
     "offers": [
       {"price_usd": 2000, "condition": "used", "source": "ebay/rigprice", "url": "https://www.ebay.com/shop/rtx-a5000", "price_high_usd": 2950}
     ]
@@ -496,9 +496,9 @@
     "category": "gpu-compute",
     "name": "Nvidia L4 24GB",
     "specs": "Ada Lovelace (AD104-based datacenter variant), 24GB GDDR6 @ 300GB/s, FP32 ~30.3 TFLOPS, FP64 essentially absent (Nvidia's own datasheet doesn't list an FP64 figure), 72W TDP, single-slot, no external power connector (bus-power, PCIe Gen4 x16)",
-    "notes": "POOR VALUE FOR THIS DATABASE'S USED-MARKET FRAMING: cloud-inference demand is keeping used prices near-new enterprise levels ($1400-3700+ as of Sept 2026, trending upward) rather than the steep used-market discount seen on the P4/A4000/older Tesla cards. Best specs/efficiency of any card here (single-slot, 72W, no power connector) but doesn't currently beat the existing Tesla T4 entry (gpu-compute-tesla-t4-16gb, $425-700) on cost-effectiveness for inference work. Listed for completeness; not wired into any build by default.",
+    "notes": "POOR VALUE FOR THIS DATABASE'S USED-MARKET FRAMING: cloud-inference demand keeps used prices at or above new list price rather than the steep used-market discount seen on the P4/A4000/older Tesla cards. Best specs/efficiency of any card here (single-slot, 72W, no power connector) but doesn't beat the existing Tesla T4 entry (gpu-compute-tesla-t4-16gb, $475-700) on cost-effectiveness for inference work. Listed for completeness; not wired into any build by default. NOV 2026 RECHECK: was $1400-3700. gpudojo lowest eBay $3,500-3,700 (Aug-Sep), peak $4,599 (Oct 9), $3,300 (Nov 27); Amazon new $4,450; gpupoet 9 used $3,300-4,399, median $3,995; pcpartvalue 2 sales ~$3,574-3,668 (Sep). No source shows anything under ~$3,300.",
     "offers": [
-      {"price_usd": 1400, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/nvidia-l4-24gb", "price_high_usd": 3700}
+      {"price_usd": 3300, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/shop/nvidia-l4-24gb", "price_high_usd": 4400}
     ]
   },
   {
@@ -506,9 +506,9 @@
     "category": "cpu",
     "name": "AMD Ryzen 7 5700X",
     "specs": "8C/16T, Zen 3 (Vermeer), AM4, 65W TDP, 3.4GHz base/4.6GHz boost, 32MB L3, PCIe 4.0. 24 total PCIe lanes (16 CPU-direct for GPU + 4 CPU-direct NVMe + 4 chipset uplink).",
-    "notes": "Consumer-desktop CPU tier, entry point for a lower-end workstation alternative to this database's server-tier EPYC platforms. Essentially price-tied with the 5800X ($133 vs $135 used, Sept 2026) - picked as the default on the tiebreak because its 65W TDP allows a cheaper/quieter cooler for ~4% less multi-thread performance than the 105W 5800X. Standing rule (same pattern as this database's epyc-7713/epyc-7763 tiebreak): re-check both at purchase time, swap to the 5800X if it's ever strictly cheaper. IMPORTANT: boxed retail units are 'WOF' (Without Fan) - no stock cooler included, a cooler is a mandatory separate line item (see cooler-thermalright-pa120-se).",
+    "notes": "Consumer-desktop CPU tier, entry point for a lower-end workstation alternative to this database's server-tier EPYC platforms. Essentially price-tied with the 5800X ($133 vs $135 used in Sept 2026; $180-200 vs $175-210 in Nov 2026) - picked as the default on the tiebreak because its 65W TDP allows a cheaper/quieter cooler for ~4% less multi-thread performance than the 105W 5800X. Standing rule (same pattern as this database's epyc-7713/epyc-7763 tiebreak): re-check both at purchase time, swap to the 5800X if it's ever strictly cheaper. IMPORTANT: boxed retail units are 'WOF' (Without Fan) - no stock cooler included, a cooler is a mandatory separate line item (see cooler-thermalright-pa120-se). NOV 2026 RECHECK: was $133. AM4 prices surged (buyers avoiding DDR5 platform costs): used eBay $175-200 (hardwarehunter $195 on Nov 25, $200 on Oct 15; eBay $175 with 4 sold), Amazon 3rd-party used $179.54 (camelcamelcamel, Nov 5). New is $153 at Amazon this week (Black Friday deal, not the baseline) - check new as well as used at purchase time. Tiebreak not triggered: the 5800X's $175 low end is a single condition-unstated listing and the ranges overlap, so it isn't a verified strict win.",
     "offers": [
-      {"price_usd": 133, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5700x"}
+      {"price_usd": 180, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5700x", "price_high_usd": 200}
     ]
   },
   {
@@ -516,9 +516,9 @@
     "category": "cpu",
     "name": "AMD Ryzen 7 5800X",
     "specs": "8C/16T, Zen 3 (Vermeer), AM4, 105W TDP, 3.8GHz base/4.7GHz boost, 32MB L3, PCIe 4.0, same 24 total PCIe lanes as the 5700X",
-    "notes": "Alternative to cpu-ryzen-5700x - same core count and lane budget, higher clocks at higher power draw. See that part's notes for the standing purchase-time tiebreak rule. Also boxed 'WOF' (no stock cooler).",
+    "notes": "Alternative to cpu-ryzen-5700x - same core count and lane budget, higher clocks at higher power draw. See that part's notes for the standing purchase-time tiebreak rule. Also boxed 'WOF' (no stock cooler). NOV 2026 RECHECK: was $135. eBay CPU-only $174.99 (condition not stated), eBay used $198, Amazon Renewed $209.97, camelcamelcamel 3rd-party used ~$209; Tom's Hardware reports used units around $250. Amazon new $183 this week is a Black Friday deal. Still essentially price-tied with the 5700X ($175-210 vs $180-200) - see the tiebreak rule in that part's notes.",
     "offers": [
-      {"price_usd": 135, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5800x"}
+      {"price_usd": 175, "condition": "used", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=ryzen+7+5800x", "price_high_usd": 210}
     ]
   },
   {
@@ -536,9 +536,9 @@
     "category": "ram",
     "name": "32GB (2x16GB) DDR4-3600 CL18 kit (e.g. Corsair Vengeance LPX/RGB Pro SL)",
     "specs": "Consumer UDIMM, non-ECC, dual-channel kit. DDR4-3600 is the AM4 Infinity Fabric 1:1 sweet spot (higher speeds desync FCLK from MCLK).",
-    "notes": "PRICE VERIFIED (Sept 2026): $72-104 across multiple PCPartPicker-aggregated retail listings; a single Newegg listing at $228 was excluded as stale/inflated relative to this cross-source range - same DDR4 pricing-volatility pattern flagged elsewhere in this database (README: DDR4-3200 RDIMM previously mispriced 5-8x from a single source). A 64GB kit (~2x this price) is also workable and still lands the full consumer-desktop platform well under $700.",
+    "notes": "PRICE VERIFIED (Sept 2026): $72-104 across multiple PCPartPicker-aggregated retail listings; a single Newegg listing at $228 was excluded as stale/inflated relative to this cross-source range - same DDR4 pricing-volatility pattern flagged elsewhere in this database (README: DDR4-3200 RDIMM previously mispriced 5-8x from a single source). A 64GB kit (~2x this price) is also workable and still lands the full consumer-desktop platform well under $700. NOV 2026 RECHECK: was $72-104 - the Sept 'verified' range matched Oct-2025 pre-DRAM-shortage pricing (Tom's Hardware $60-90 then); the excluded $228 Newegg listing was probably accurate. Now: Newegg Corsair CMK32GX4M2D3600C18 $249; Micro Center G.Skill F4-3600C18D-32GVK $299.99; Amazon Klevv BOLT X $263.99; Engadget cheapest comparable kit Oct 2026 $198; PCSP PCPartPicker-average 2x16 DDR4-3200 ~$283-292 (Sep-Nov). Used kits $107-208 on eBay.",
     "offers": [
-      {"price_usd": 72, "condition": "new", "source": "pcpartpicker-aggregated", "url": "https://pcpartpicker.com/product/bjjNnQ/corsair-vengeance-rgb-pro-sl-32-gb-2-x-16-gb-ddr4-3600-cl18-memory-cmh32gx4m2d3600c18w", "price_high_usd": 104}
+      {"price_usd": 200, "condition": "new", "source": "multi-retailer", "url": "https://pcpartpicker.com/product/bjjNnQ/corsair-vengeance-rgb-pro-sl-32-gb-2-x-16-gb-ddr4-3600-cl18-memory-cmh32gx4m2d3600c18w", "price_high_usd": 300}
     ]
   },
   {
@@ -596,9 +596,9 @@
     "category": "motherboard",
     "name": "Gigabyte TRX40 AORUS MASTER",
     "specs": "sTRX4 socket, E-ATX, 4x PCIe 4.0 x16-length slots wired x16/x8/x16/x8 (supports up to quad-GPU), 3x PCIe 4.0 x4 M.2, quad-channel DDR4",
-    "notes": "Matches cpu-threadripper-3960x/3970x only - sTRX4/TRX40, NOT compatible with TR4-generation CPUs (2990WX/2970WX/1950X etc., physically different socket). Budget alternative: ASRock TRX40 Taichi seen as low as ~$288 during research.",
+    "notes": "Matches cpu-threadripper-3960x/3970x only - sTRX4/TRX40, NOT compatible with TR4-generation CPUs (2990WX/2970WX/1950X etc., physically different socket). Budget alternative: ASRock TRX40 Taichi seen as low as ~$288 during research. NOV 2026 RECHECK: low end raised from $370 (nothing current supports it). Newegg refurb $399.99; eBay used $419, $445.20, $485, $550; Pangoly: new ~$785, Jul 2025 low $321.",
     "offers": [
-      {"price_usd": 370, "condition": "used", "source": "ebay/biggo", "url": "https://www.ebay.com/itm/127960447970", "price_high_usd": 590}
+      {"price_usd": 400, "condition": "used", "source": "ebay/biggo", "url": "https://www.ebay.com/itm/127960447970", "price_high_usd": 550}
     ]
   },
   {
@@ -616,9 +616,9 @@
     "category": "ram",
     "name": "32GB DDR4-3200 UDIMM (non-ECC), per-stick",
     "specs": "Standard desktop UDIMM, not RDIMM - non-Pro Threadripper (2990WX/3960X etc.) does not support registered/RDIMM memory, unlike Threadripper PRO or the EPYC platforms elsewhere in this database. Quad-channel: use 4 sticks for 128GB, or 2 for a lighter 64GB build.",
-    "notes": "Commodity desktop memory, meaningfully cheaper per-GB than this database's server RDIMM entry (ram-ddr4-3200-32gb, $125-320/stick) since it's not server-validated RDIMM. A 4-stick 128GB kit at the low end runs roughly $300-400 total.",
+    "notes": "Commodity desktop memory, cheaper per-GB than this database's server RDIMM entry (ram-ddr4-3200-32gb, $250-370/stick) since it's not server-validated RDIMM. A 4-stick 128GB kit now runs roughly $560-960 total. NOV 2026 RECHECK: was $75-210; the $75 floor is unsupported. vramglass eBay median $240 across 70 listings (range $150-401, -4%/30d); eBay used Kingston $139-199.99, SK Hynix $170, Patriot $149.99, ADATA $189.99. Exclude ECC UDIMM (~$300) and SODIMM listings.",
     "offers": [
-      {"price_usd": 75, "condition": "used", "source": "ebay/biggo", "url": "https://biggo.com/s/DDR4-3200%2032GB%20UDIMM", "price_high_usd": 210}
+      {"price_usd": 140, "condition": "used", "source": "ebay", "url": "https://biggo.com/s/DDR4-3200%2032GB%20UDIMM", "price_high_usd": 240}
     ]
   },
   {
@@ -626,9 +626,119 @@
     "category": "cooling",
     "name": "Noctua NH-U14S TR4-SP3",
     "specs": "SP3/TR4/sTRX4/sWRX8-socket 140mm cooler, larger than the NH-U12S TR4-SP3 already in this database",
-    "notes": "Recommended upgrade over cooler-noctua-nh-u12s-sp3 for the 280W Threadripper 3960X/3970X and 250W 2990WX in this database - same logic as this database's existing cooler-arctic-4u-m note about stepping up cooling for 280W-class chips. Confirmed via Noctua's own compatibility FAQ: the TR4-SP3 mount family (U12S/U14S/U9) works across TR4, sTRX4, sWRX8, and SP3 sockets despite those being electrically distinct socket generations - the same cooler SKU family works for both the Threadripper tier here and the EPYC builds elsewhere in this database. Standard AM4/LGA115x/LGA1700 coolers do NOT fit TR4/sTRX4 - the socket is physically much larger.",
+    "notes": "Recommended upgrade over cooler-noctua-nh-u12s-sp3 for the 280W Threadripper 3960X/3970X and 250W 2990WX in this database - same logic as this database's existing cooler-arctic-4u-m note about stepping up cooling for 280W-class chips. Confirmed via Noctua's own compatibility FAQ: the TR4-SP3 mount family (U12S/U14S/U9) works across TR4, sTRX4, sWRX8, and SP3 sockets despite those being electrically distinct socket generations - the same cooler SKU family works for both the Threadripper tier here and the EPYC builds elsewhere in this database. Standard AM4/LGA115x/LGA1700 coolers do NOT fit TR4/sTRX4 - the socket is physically much larger. NOV 2026 RECHECK: price unchanged ($110-158): Amazon $99.95-109.99, 3rd-party new $127.12; AVADirect $142.22; Newegg marketplace $169-195. Noctua now lists this as DISCONTINUED - stock uncertain, range may drift upward.",
     "offers": [
       {"price_usd": 110, "condition": "new", "source": "amazon/newegg", "url": "https://www.newegg.com/p/pl?d=Noctua+NH-U14S+TR4-SP3", "price_high_usd": 158}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-v100-sxm2-16gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla V100 16GB SXM2 (bare module)",
+    "specs": "Volta GV100, 16GB HBM2, SXM2 mezzanine (400-pin, 12V), 300W TDP (configurable 150-300W via nvidia-smi -pl), NVLink 2.0. No heatsink, no fan - needs a carrier baseboard and a separate heatsink.",
+    "notes": "Added Nov 2026 for gpu-extension. PRICE (multi-source, sold data): SiliconCents sales Nov 12-16 2026 - bare used singles $173-207 (several with 10+ sales), HPE Q2N66A pulls $170 (28 sold) and $177 (50 sold), lot of 8 = $154/unit; PCPartValue median $180, range $173-221 (Oct 23, thin: 3 sales); eBay asks ~$139-231. Up ~60% over 3 months - AmCompute's $97-120 (through Aug 2026) and older 'homelab guide' $56-99 figures are stale. Exclude adapter/cooler bundles ($251-405), PCIe V100s, SXM3 modules and for-parts units. SOFTWARE EOL: Volta (sm_70) was dropped from CUDA 13 - CUDA 12.x is the last toolkit; driver R580 is the last branch supporting Volta (590+ drops it); PyTorch prebuilt wheels are phasing Volta out (build from source after 2.15). Treat as a frozen software stack. Idles ~42-45W in P0 - enable persistence mode. Verify each card in nvidia-smi (name/memory/serial) and NVLink topology (nvidia-smi topo -m) on arrival.",
+    "offers": [
+      {"price_usd": 170, "condition": "used (datacenter pull, bare)", "source": "ebay (siliconcents/pcpartvalue sold data)", "url": "https://www.ebay.com/sch/i.html?_nkw=V100+SXM2+16GB", "price_high_usd": 210}
+    ]
+  },
+  {
+    "id": "gpu-compute-tesla-v100-sxm2-32gb",
+    "category": "gpu-compute",
+    "name": "Nvidia Tesla V100 32GB SXM2 (bare module)",
+    "specs": "Same as the 16GB SXM2 module with 32GB HBM2. SXM2 part numbers: 699-2G503-0203-xxx / -0204, 900-2G503-0010-000, Dell NWWWX.",
+    "notes": "Alternative to gpu-compute-tesla-v100-sxm2-16gb (2x VRAM per GPU). PRICE (Nov 2026): SiliconCents sold Nov 7-16 - bare used $774 (50 sold), $798 (41 sold), $796-838, Dell NWWWX $790-833; GPUPoet Nov 2026 3-lowest-ask average $811-990 (mixes form factors - upper bound). Up ~45% over 3 months; older $415-660 asks and AmCompute $450-520 are stale. At ~$6,400-7,200 for 8, the modules alone consume most of this database's ~$10k build cap - hence not the default. SXM3 TRAP: the DGX-2-era SXM3 V100 32GB uses a different connector and 48V power and does NOT fit SXM2 baseboards, yet is often listed cheaper as 'V100 32GB' - check the part number. Same Volta CUDA-12/R580 EOL caveats as the 16GB entry.",
+    "offers": [
+      {"price_usd": 800, "condition": "used (datacenter pull, bare)", "source": "ebay (siliconcents sold data)", "url": "https://www.ebay.com/sch/i.html?_nkw=V100+SXM2+32GB", "price_high_usd": 900}
+    ]
+  },
+  {
+    "id": "baseboard-sxm2-4gpu-nvlink",
+    "category": "gpu-baseboard",
+    "name": "4-GPU SXM2 NVLink baseboard (Chinese 'V100 Quad-GPU SXM2 300G NVLink' carrier, e.g. YMZX-4GPU-Q1)",
+    "specs": "Carries 4x SXM2 modules with NVLink 2.0 between them (vendor claim). Host link via SlimSAS SFF-8654 8i ports (no onboard PCIe switch). 12V-only power via PC-style connectors (ATX/EPS/PCIe 8-pin - exact count UNVERIFIED for the 4-card board). Onboard MCU with 4-pin PWM fan headers; power switch + AT/MT mode switch. No BMC needed.",
+    "notes": "Added Nov 2026 for gpu-extension - the only 4-way SXM2 carrier realistically usable standalone (Dell C4140 board: proprietary power harnesses, no documented standalone use; Supermicro AOM-SXM2 / Gigabyte / Inspur boards need their server's power board/BMC). PRICE (asks, multi-source): eBay $782.90 (51+ sold), $785, $789 (used), $848, $853.94 OBO; AliExpress $844.09; Elipic Partners $807; a China seller $765.57; Level1Techs 'around $800'; consistent with a documented 8x V100 build paying ~$2,400/board incl. 4 GPUs. Excludes the $1,062 'external direct connection split kit' bundle. UNVERIFIED - CONFIRM WITH SELLER BEFORE BUYING: number of SlimSAS ports (4 = x8 per GPU, or 8 = x16 per GPU, which would double cables and switch cards), power connector count/type/rating, board dimensions/mounting holes, whether host card/cables are included (one listing's title and body disagree). Known gotchas: first POST with board power off in MT mode, then switch to AT; Above 4G Decoding required; Linux-only for P2P, proprietary driver only (nvidia-open does not work); one documented build burned a board power connector and saw PCIe fatal-error resets until clocks were capped. Community builds: charg.cloud/Tom's Hardware 8x V100 (same 2-board layout), Angry Sysadmins (Mar 2026), Level1Techs thread 250801.",
+    "offers": [
+      {"price_usd": 765, "condition": "new", "source": "ebay/aliexpress/elipicpartners", "url": "https://www.ebay.com/sch/i.html?_nkw=V100+SXM2+4+card+NVLink+board", "alt_url": "https://www.elipicpartners.com/item/v100-4-card-quad-gpu-sxm2-300g-nvlink-30-6", "price_high_usd": 860}
+    ]
+  },
+  {
+    "id": "heatsink-sxm2-11cm-heatpipe",
+    "category": "gpu-cooling",
+    "name": "SXM2 passive heatsink, 11cm 10-heatpipe (4U-style)",
+    "specs": "Passive copper heat-pipe tower for one SXM2 module (~78mm-wide SXM2 footprint, same on all SXM2 carriers). No fan - needs ducted forced airflow.",
+    "notes": "Added Nov 2026. PRICE (multi-source): eBay new $44.99, $69.68, $74.98; eBay used $42.98-43.99; AliExpress $61.24-66.29. Preferred over Dell C4130/C4140 OEM heatsinks (JNMFW/V383C) - those are low-profile 1U/2U designs built for 16,000rpm chassis airflow. Small 40-45mm fan-equipped heatsinks are inadequate for 300W. Heatsink spacing on the Chinese 4-card board is unverified - check clearance against the specific board/NVLink bridge. MOUNTING: thread all screws before tightening, then cross-pattern over several passes at ~0.5-0.9 N-m (HPE 6-8 lbf-in, Lenovo 0.6 N-m - OEM figures; no NVIDIA spec found) - the die and HBM stacks are bare and uneven pressure can crack them or lose HBM contact. Thin paste covering die + HBM; excess can run into the mezzanine connector. A GPU missing from nvidia-smi usually means an unseated module or uneven heatsink.",
+    "offers": [
+      {"price_usd": 45, "condition": "new/used", "source": "ebay/aliexpress", "url": "https://www.ebay.com/sch/i.html?_nkw=SXM2+heatsink+V100", "price_high_usd": 75}
+    ]
+  },
+  {
+    "id": "fan-arctic-s12038-8k",
+    "category": "fan",
+    "name": "ARCTIC S12038-8K (120x38mm, 8000rpm server fan)",
+    "specs": "120x38mm, up to 8000rpm, very high static pressure (manufacturer claim ~37 mmH2O), 4-pin PWM",
+    "notes": "Added Nov 2026 for ducted SXM2 cooling: push-pull through two heatsinks in series needs far more static pressure than the P12 Max (~4.35 mmH2O). PRICE: Amazon $12.49, Newegg $15.99, BestBuy $19.99 (e-catalog aggregator). Loud at full speed - drive via PWM from the baseboard's MCU headers / a temperature script.",
+    "offers": [
+      {"price_usd": 12.49, "condition": "new", "source": "amazon/newegg/bestbuy", "url": "https://www.amazon.com/s?k=ARCTIC+S12038-8K", "price_high_usd": 19.99}
+    ]
+  },
+  {
+    "id": "duct-sxm2-4gpu-3dprint",
+    "category": "gpu-cooling",
+    "name": "4-GPU SXM2 push-pull fan duct, 3D-printed (self-print)",
+    "specs": "PETG duct for a 4-GPU SXM2 board: 4x 120mm fans (push + pull per row of 2 heatsinks), sealed with foil tape + foam",
+    "notes": "Open design (github.com/tulp-foundation/v100-sxm2-fan-shroud), measured on a Tyan TNS-4SXM2-type board - verify fit against the actual Chinese board before printing. ~250g PETG per board (~$5 at ~$20/kg) plus M3/M4 hardware, foil tape and foam - cost is a self-print ESTIMATE, not a market price (same basis as shroud-tesla-v100-3dprint). No published temperature data for this duct.",
+    "offers": [
+      {"price_usd": 5, "condition": "new", "source": "self-print (free design)", "url": "https://github.com/tulp-foundation/v100-sxm2-fan-shroud", "price_high_usd": 10}
+    ]
+  },
+  {
+    "id": "pcie-switch-plx8749-x16-4x8i",
+    "category": "pcie-switch",
+    "name": "PLX PEX8749 PCIe 3.0 switch card, x16 upstream to 4x SFF-8654 8i",
+    "specs": "PCIe 3.0 x16 host slot -> 4x SlimSAS 8i downstream (jumper for x8x8x8x8). Some variants need SATA/6-pin auxiliary power.",
+    "notes": "Added Nov 2026 - host-side link card for one SXM2 baseboard (installs in the HOST, i.e. the dual-epyc H11DSI). Chosen over passive bifurcation, which across all 5 H11DSI slots can only reach 7 GPUs at x8. PRICE: card only $105 (eBay, 4 sold), $109.25, $119.88; bundles with cables $199.88-239.88. Confidence medium.",
+    "offers": [
+      {"price_usd": 105, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=PEX8749+SFF-8654", "price_high_usd": 120}
+    ]
+  },
+  {
+    "id": "cable-slimsas-8654-8i-8i",
+    "category": "cable",
+    "name": "SlimSAS SFF-8654 8i to 8i cable, 0.5-0.75m",
+    "specs": "PCIe-over-SlimSAS cable, one per x8 link. Keep <=1m for passive Gen3.",
+    "notes": "Added Nov 2026. PRICE: AIC $19.90, Genuine Modules ~$31-33, Walmart 1m $38.75, Microsatacables 1m $48.75-58.75 (1m outliers), C-Payne ~EUR30 (Gen4-rated).",
+    "offers": [
+      {"price_usd": 20, "condition": "new", "source": "aicplight/genuinemodules/walmart", "url": "https://www.genuinemodules.com/cab-8654i8-8654i8", "price_high_usd": 40}
+    ]
+  },
+  {
+    "id": "add2psu-sync-board",
+    "category": "psu-accessory",
+    "name": "Add2PSU multi-PSU sync board",
+    "specs": "Slaves a secondary PSU's PS_ON to a primary PSU via a Molex/SATA feed",
+    "notes": "Added Nov 2026 to start each extension PSU together with the host. PRICE: Newegg $32.99 for a 2-pack (~$16.50 each), Walmart $12.26 (out of stock); confidence low-medium - commodity part, many rebrands.",
+    "offers": [
+      {"price_usd": 12, "condition": "new", "source": "newegg/walmart", "url": "https://www.newegg.com/p/pl?d=add2psu", "price_high_usd": 17}
+    ]
+  },
+  {
+    "id": "frame-openframe-8gpu-steel",
+    "category": "case",
+    "name": "Open steel 8-GPU frame (mining-style)",
+    "specs": "Open-air steel frame; here used as a bench for two SXM2 baseboards on plates/standoffs plus their PSUs",
+    "notes": "Added Nov 2026. No purpose-built enclosure exists for these boards; documented builds use open frames/plates. Avoid enclosed 4U chassis (heat, non-standard hole pattern). PRICE: eBay $72.15 and $44.78, Newegg $67.99.",
+    "offers": [
+      {"price_usd": 45, "condition": "new", "source": "ebay/newegg", "url": "https://www.ebay.com/sch/i.html?_nkw=8+GPU+open+air+mining+frame", "price_high_usd": 75}
+    ]
+  },
+  {
+    "id": "mount-plate-standoffs",
+    "category": "mounting",
+    "name": "Aluminium/acrylic mounting plate + M3 standoff kit",
+    "specs": "One plate per baseboard, drilled to the board's hole pattern",
+    "notes": "Added Nov 2026. PRICE IS AN ESTIMATE ($20-40), NOT multi-source verified - board dimensions/hole pattern are unknown until the board is in hand. Re-price once the board's size is confirmed.",
+    "offers": [
+      {"price_usd": 20, "condition": "new", "source": "estimate", "url": "https://www.amazon.com/s?k=M3+standoff+kit", "price_high_usd": 40}
     ]
   }
 ]
