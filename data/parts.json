@@ -306,7 +306,7 @@
     "category": "case",
     "name": "Open-air 6-GPU compute chassis frame",
     "specs": "Steel/aluminum open frame, ATX/mATX motherboard support, holds 6 GPUs via risers, dual PSU mounting, stackable",
-    "notes": "Was the default for the former GPU-EPYC build (removed Nov 2026; gpu-extension uses frame-openframe-8gpu-steel instead): the ROMED8-2T has only 7 physical PCIe slots, and 6 dual-slot V100 cards need 12 slot-widths of clearance, so the GPUs must be relocated off the board via risers regardless of case - that's why 6 riser cables are already in this build. The Phanteks Enthoo Pro 2's built-in GPU support is a single vertical mount (up to 3-slot width), not a 6-card layout, so it was never actually a fit for this build; this open frame is designed for exactly this riser-mounted multi-GPU layout. Needs 5 more riser cables (1 already in the database) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
+    "notes": "Was the default for the former GPU-EPYC build (removed Nov 2026; gpu-extension mounts its SXM2 baseboards on plates instead - PCIe mining frames don't fit SXM2 boards): the ROMED8-2T has only 7 physical PCIe slots, and 6 dual-slot V100 cards need 12 slot-widths of clearance, so the GPUs must be relocated off the board via risers regardless of case - that's why 6 riser cables are already in this build. The Phanteks Enthoo Pro 2's built-in GPU support is a single vertical mount (up to 3-slot width), not a 6-card layout, so it was never actually a fit for this build; this open frame is designed for exactly this riser-mounted multi-GPU layout. Needs 5 more riser cables (1 already in the database) and a separate fan setup since it has no built-in fan mounts like the Phanteks.",
     "offers": [
       {"price_usd": 40, "condition": "new", "source": "ebay/amazon", "url": "https://www.ebay.com/p/25004560574", "price_high_usd": 90}
     ]
@@ -655,8 +655,8 @@
     "id": "baseboard-sxm2-4gpu-nvlink",
     "category": "gpu-baseboard",
     "name": "4-GPU SXM2 NVLink baseboard (Chinese 'V100 Quad-GPU SXM2 300G NVLink' carrier, e.g. YMZX-4GPU-Q1)",
-    "specs": "Carries 4x SXM2 modules with NVLink 2.0 between them (vendor claim). Host link via SlimSAS SFF-8654 8i ports (no onboard PCIe switch). 12V-only power via PC-style connectors (ATX/EPS/PCIe 8-pin - exact count UNVERIFIED for the 4-card board). Onboard MCU with 4-pin PWM fan headers; power switch + AT/MT mode switch. No BMC needed.",
-    "notes": "Added Nov 2026 for gpu-extension - the only 4-way SXM2 carrier realistically usable standalone (Dell C4140 board: proprietary power harnesses, no documented standalone use; Supermicro AOM-SXM2 / Gigabyte / Inspur boards need their server's power board/BMC). PRICE (asks, multi-source): eBay $782.90 (51+ sold), $785, $789 (used), $848, $853.94 OBO; AliExpress $844.09; Elipic Partners $807; a China seller $765.57; Level1Techs 'around $800'; consistent with a documented 8x V100 build paying ~$2,400/board incl. 4 GPUs. Excludes the $1,062 'external direct connection split kit' bundle. UNVERIFIED - CONFIRM WITH SELLER BEFORE BUYING: number of SlimSAS ports (4 = x8 per GPU, or 8 = x16 per GPU, which would double cables and switch cards), power connector count/type/rating, board dimensions/mounting holes, whether host card/cables are included (one listing's title and body disagree). Known gotchas: first POST with board power off in MT mode, then switch to AT; Above 4G Decoding required; Linux-only for P2P, proprietary driver only (nvidia-open does not work); one documented build burned a board power connector and saw PCIe fatal-error resets until clocks were capped. Community builds: charg.cloud/Tom's Hardware 8x V100 (same 2-board layout), Angry Sysadmins (Mar 2026), Level1Techs thread 250801.",
+    "specs": "Carries 4x SXM2 modules in a 2x2 grid (GPU0/GPU2 top row, GPU1/GPU3 bottom row; module long axis horizontal), with NVLink 2.0 between them (vendor claim). Host link: 4 connectors along the top edge labelled GPU0-GPU3 - one per GPU, no onboard PCIe switch (left two appear to be SlimSAS 8i; the right two look larger - possibly a different connector/housing, unconfirmed). Power: 24-pin ATX + 6x 8-pin (2 beige, 4 black; EPS vs PCIe keying unconfirmed). ~10 4-pin fan headers around the edges, onboard MCU. A 'PSON GND' header next to the 24-pin (likely for add2psu-style PSU sync). Power switch + AT/MT mode switch. No BMC needed.",
+    "notes": "Added Nov 2026 for gpu-extension - the only 4-way SXM2 carrier realistically usable standalone (Dell C4140 board: proprietary power harnesses, no documented standalone use; Supermicro AOM-SXM2 / Gigabyte / Inspur boards need their server's power board/BMC). PRICE (asks, multi-source): eBay $782.90 (51+ sold), $785, $789 (used), $848, $853.94 OBO; AliExpress $844.09; Elipic Partners $807; a China seller $765.57; Level1Techs 'around $800'; consistent with a documented 8x V100 build paying ~$2,400/board incl. 4 GPUs. Excludes the $1,062 'external direct connection split kit' bundle. LAYOUT/CONNECTORS from a photo of the YMZX-4GPU-Q1 (angrysysadmins.tech/wp-content/uploads/2026/03/YMZX-4GPU-Q1.jpg, 708px): 2x2 module grid, 4 host ports (one per GPU), 24-pin + 6x 8-pin power, ~10 fan headers. eBay listings may show a different revision or a different board under a similar name - match the photo before buying (e.g. the Gigabyte CPBG300 is a single-row server board from a 1U Gigabyte SXM2 server, likely the G190-G30, with proprietary host/power connectors and no documented standalone use - not interchangeable). STILL UNVERIFIED - CONFIRM WITH SELLER: the exact host-connector type (all four SlimSAS 8i?), 8-pin keying (EPS vs PCIe) and power rating, board dimensions/mounting holes, whether host card/cables are included (one listing's title and body disagree). Known gotchas: first POST with board power off in MT mode, then switch to AT; Above 4G Decoding required; Linux-only for P2P, proprietary driver only (nvidia-open does not work); one documented build burned a board power connector and saw PCIe fatal-error resets until clocks were capped. Community builds: charg.cloud/Tom's Hardware 8x V100 (same 2-board layout), Angry Sysadmins (Mar 2026), Level1Techs thread 250801.",
     "offers": [
       {"price_usd": 765, "condition": "new", "source": "ebay/aliexpress/elipicpartners", "url": "https://www.ebay.com/sch/i.html?_nkw=V100+SXM2+4+card+NVLink+board", "alt_url": "https://www.elipicpartners.com/item/v100-4-card-quad-gpu-sxm2-300g-nvlink-30-6", "price_high_usd": 860}
     ]
@@ -666,7 +666,7 @@
     "category": "gpu-cooling",
     "name": "SXM2 passive heatsink, 11cm 10-heatpipe (4U-style)",
     "specs": "Passive copper heat-pipe tower for one SXM2 module (~78mm-wide SXM2 footprint, same on all SXM2 carriers). No fan - needs ducted forced airflow.",
-    "notes": "Added Nov 2026. PRICE (multi-source): eBay new $44.99, $69.68, $74.98; eBay used $42.98-43.99; AliExpress $61.24-66.29. Preferred over Dell C4130/C4140 OEM heatsinks (JNMFW/V383C) - those are low-profile 1U/2U designs built for 16,000rpm chassis airflow. Small 40-45mm fan-equipped heatsinks are inadequate for 300W. Heatsink spacing on the Chinese 4-card board is unverified - check clearance against the specific board/NVLink bridge. MOUNTING: thread all screws before tightening, then cross-pattern over several passes at ~0.5-0.9 N-m (HPE 6-8 lbf-in, Lenovo 0.6 N-m - OEM figures; no NVIDIA spec found) - the die and HBM stacks are bare and uneven pressure can crack them or lose HBM contact. Thin paste covering die + HBM; excess can run into the mezzanine connector. A GPU missing from nvidia-smi usually means an unseated module or uneven heatsink.",
+    "notes": "Added Nov 2026. PRICE (multi-source): eBay new $44.99, $69.68, $74.98; eBay used $42.98-43.99; AliExpress $61.24-66.29. Preferred over Dell C4130/C4140 OEM heatsinks (JNMFW/V383C) - those are low-profile 1U/2U designs built for 16,000rpm chassis airflow. Small 40-45mm fan-equipped heatsinks are inadequate for 300W. The YMZX-4GPU-Q1 arranges its 4 modules in a 2x2 grid (per a photo of the YMZX-4GPU-Q1 (angrysysadmins.tech, Mar 2026)), so ducted air crosses two heatsinks in series; exact heatsink pitch/clearance is still unverified - check against the specific board/NVLink bridge. MOUNTING: thread all screws before tightening, then cross-pattern over several passes at ~0.5-0.9 N-m (HPE 6-8 lbf-in, Lenovo 0.6 N-m - OEM figures; no NVIDIA spec found) - the die and HBM stacks are bare and uneven pressure can crack them or lose HBM contact. Thin paste covering die + HBM; excess can run into the mezzanine connector. A GPU missing from nvidia-smi usually means an unseated module or uneven heatsink.",
     "offers": [
       {"price_usd": 45, "condition": "new/used", "source": "ebay/aliexpress", "url": "https://www.ebay.com/sch/i.html?_nkw=SXM2+heatsink+V100", "price_high_usd": 75}
     ]
@@ -676,7 +676,7 @@
     "category": "fan",
     "name": "ARCTIC S12038-8K (120x38mm, 8000rpm server fan)",
     "specs": "120x38mm, up to 8000rpm, very high static pressure (manufacturer claim ~37 mmH2O), 4-pin PWM",
-    "notes": "Added Nov 2026 for ducted SXM2 cooling: push-pull through two heatsinks in series needs far more static pressure than the P12 Max (~4.35 mmH2O). PRICE: Amazon $12.49, Newegg $15.99, BestBuy $19.99 (e-catalog aggregator). Loud at full speed - drive via PWM from the baseboard's MCU headers / a temperature script.",
+    "notes": "Added Nov 2026 for ducted SXM2 cooling: push-pull through two heatsinks in series (the YMZX-4GPU-Q1 is a 2x2 grid, so any straight airflow crosses two heatsinks) needs far more static pressure than the P12 Max (~4.35 mmH2O). PRICE: Amazon $12.49, Newegg $15.99, BestBuy $19.99 (e-catalog aggregator). Loud at full speed - drive via PWM from the baseboard's MCU headers / a temperature script.",
     "offers": [
       {"price_usd": 12.49, "condition": "new", "source": "amazon/newegg/bestbuy", "url": "https://www.amazon.com/s?k=ARCTIC+S12038-8K", "price_high_usd": 19.99}
     ]
@@ -686,7 +686,7 @@
     "category": "gpu-cooling",
     "name": "4-GPU SXM2 push-pull fan duct, 3D-printed (self-print)",
     "specs": "PETG duct for a 4-GPU SXM2 board: 4x 120mm fans (push + pull per row of 2 heatsinks), sealed with foil tape + foam",
-    "notes": "Open design (github.com/tulp-foundation/v100-sxm2-fan-shroud), measured on a Tyan TNS-4SXM2-type board - verify fit against the actual Chinese board before printing. ~250g PETG per board (~$5 at ~$20/kg) plus M3/M4 hardware, foil tape and foam - cost is a self-print ESTIMATE, not a market price (same basis as shroud-tesla-v100-3dprint). No published temperature data for this duct.",
+    "notes": "Open design (github.com/tulp-foundation/v100-sxm2-fan-shroud), measured on a Tyan TNS-4SXM2-type board, which shares the YMZX-4GPU-Q1's 2x2 module layout (per a photo of the YMZX-4GPU-Q1 (angrysysadmins.tech, Mar 2026)) - still verify heatsink pitch/fit against the actual Chinese board before printing. ~250g PETG per board (~$5 at ~$20/kg) plus M3/M4 hardware, foil tape and foam - cost is a self-print ESTIMATE, not a market price (same basis as shroud-tesla-v100-3dprint). No published temperature data for this duct.",
     "offers": [
       {"price_usd": 5, "condition": "new", "source": "self-print (free design)", "url": "https://github.com/tulp-foundation/v100-sxm2-fan-shroud", "price_high_usd": 10}
     ]
@@ -722,21 +722,11 @@
     ]
   },
   {
-    "id": "frame-openframe-8gpu-steel",
-    "category": "case",
-    "name": "Open steel 8-GPU frame (mining-style)",
-    "specs": "Open-air steel frame; here used as a bench for two SXM2 baseboards on plates/standoffs plus their PSUs",
-    "notes": "Added Nov 2026. No purpose-built enclosure exists for these boards; documented builds use open frames/plates. Avoid enclosed 4U chassis (heat, non-standard hole pattern). PRICE: eBay $72.15 and $44.78, Newegg $67.99.",
-    "offers": [
-      {"price_usd": 45, "condition": "new", "source": "ebay/newegg", "url": "https://www.ebay.com/sch/i.html?_nkw=8+GPU+open+air+mining+frame", "price_high_usd": 75}
-    ]
-  },
-  {
     "id": "mount-plate-standoffs",
     "category": "mounting",
-    "name": "Aluminium/acrylic mounting plate + M3 standoff kit",
-    "specs": "One plate per baseboard, drilled to the board's hole pattern",
-    "notes": "Added Nov 2026. PRICE IS AN ESTIMATE ($20-40), NOT multi-source verified - board dimensions/hole pattern are unknown until the board is in hand. Re-price once the board's size is confirmed.",
+    "name": "Aluminium/acrylic mounting plate + M3 standoffs + rubber feet",
+    "specs": "One flat plate per SXM2 baseboard, drilled to the board's hole pattern, standing on feet on a bench/shelf - this IS the extension's mount (no frame)",
+    "notes": "Added Nov 2026. Sole mounting for gpu-extension: an earlier revision also listed an 8-GPU open mining frame, removed because those frames are built for PCIe cards (a bracket rail for upright cards plus an ATX motherboard tray) and fit neither a flat SXM2 baseboard nor its tall heatsinks/duct. Documented builds of these boards likewise use standoffs on a plate or flat surface. PRICE IS AN ESTIMATE ($20-40), NOT multi-source verified - board dimensions/hole pattern are unknown until the board is in hand. Re-price once the board's size is confirmed.",
     "offers": [
       {"price_usd": 20, "condition": "new", "source": "estimate", "url": "https://www.amazon.com/s?k=M3+standoff+kit", "price_high_usd": 40}
     ]
