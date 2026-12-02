@@ -53,8 +53,8 @@ No build step, lint, or test suite — this is a data repo. Pure stdlib Python 3
   don't just overwrite the number silently.
 - **`integration_notes` in a build file are load-bearing, not decorative.** They encode
   physical-buildability constraints verified against real spec sheets/manuals: PCIe slot
-  counts (e.g. the H11DSI's 5 slots: 4 hang off CPU1, and each pair of gpu-extension units
-  shares one PEX88096 switch card in one slot, filling CPU1 Slot 2, then Slot 4, then the x8 slots), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
+  counts (e.g. the dual-epyc ROME2D16-2T's five x16 slots - PCIE1/3/5 on CPU0, PCIE4/6 on CPU1 - where
+  each pair of gpu-extension units shares one PEX88096 switch card in one slot), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
   capacity against standard 15A/120V limits. When changing GPU/CPU/case line items, re-check
   whether these constraints still hold and update the notes.
 - **Passively-cooled datacenter GPUs (Tesla V100 etc.) require dedicated per-card cooling**
