@@ -754,6 +754,39 @@
     ]
   },
   {
+    "id": "adapter-pcie8pin-to-eps8pin",
+    "category": "power-cable",
+    "name": "PCIe 8-pin (6+2) female to EPS/CPU 8-pin (4+4) male adapter",
+    "specs": "PSU's PCIe 6+2 cable in, motherboard EPS-12V 8-pin (4+4 detachable) out; ~20cm, 18AWG typical",
+    "notes": "Added Dec 2026 for the dual-epyc host's ATX12V3 input (ROME2D16-2T manual: required when PCIe slot devices draw more than 12A in total), since the Cooler Master PSU's 2 EPS outputs go to ATX12V1/2 and its 5 PCIe 6+2 outputs have spares. PCIe and EPS 8-pin pinouts are mirrored (12V and ground swap sides), so use a purpose-made adapter, never a forced plug. Check the direction: buy PCIe FEMALE (takes the PSU cable) to EPS MALE (plugs into the board); listings for the reverse (CPU-to-GPU) or for a splitter are common and look similar. These adapters are sold for motherboards and are not meant to feed graphics cards. PRICE (three independent listings): Newegg JAENFONG $16.79, Newegg Vszerda $17.98, ubbcentral/eBay COMeap $18.37. Confidence medium - commodity part.",
+    "offers": [
+      {"price_usd": 16.79, "condition": "new", "source": "newegg (JAENFONG, ships from China)", "url": "https://www.newegg.com/p/pl?d=pcie+8+pin+female+to+cpu+8+pin+male+adapter", "price_high_usd": 18.37},
+      {"price_usd": 18.37, "condition": "new", "source": "ubbcentral / ebay (COMeap)", "url": "https://ubbcentral.com/store/item/COMeap-PCIe-8-Pin-Female-to-CPU-8-pin-4-4-Detachable-Male-EPS-12V-Adapter-Conv_176185232843.html"}
+    ]
+  },
+  {
+    "id": "cable-molex-to-pwm-fan-splitter",
+    "category": "cable",
+    "name": "Molex (LP4) to multi 4-pin PWM fan power splitter, PWM/RPM lead to the board",
+    "specs": "Fan 12V/GND from a PSU Molex; one 4-pin female lead takes the PWM signal from a board fan header (and returns one fan's tach); 4-5 fan outputs; commodity units use 26AWG wire",
+    "notes": "Added Dec 2026 to power the gpu-extension's 4x ARCTIC S12038-8K fans (2.2A rated / 3.2A max each per ARCTIC's spec sheet) off the board's fan headers. WHY NOT A FAN HUB: common SATA-fed PWM hubs are rated ~1A per port (ARCTIC 10-port $29.99, EN-Labs PWMHUB10S $17.39, Thermaltake Commander FP $24.99), and the higher-rated ones fall short on total power (XSPC 8-way V2 $46.99: ~12W per channel, 95W total; Noctua NA-FH1: 54W total) - and a single SATA power connector is only good for ~54W (4.5A) anyway, versus 8.8A rated / 12.8A max for four S12038s. A Molex feed (Mini-Fit-style pins, ~11A) is the right source. PRICE: AVADirect LP45TX4-18 (18in, Molex to 5x PWM, 26AWG) $5.85 (was $8.99); EN Labs 16in Molex to 4x PWM with RPM feedback (26AWG) $14.79 on newegg.ca (currency not confirmed). WIRE GAUGE CAVEAT: every listing found uses 26AWG, which is undersized for sustained full-speed draw of even one S12038 per branch, let alone a shared trunk - so the build uses one splitter per PAIR of fans (2 per unit, each on its own PSU Molex) and caps the fan PWM duty in software (fan power falls roughly with speed cubed: ~70% duty is ~1/3 of full power, ~0.75-1.1A per fan). If the GPUs need full 8000rpm, re-wire the 12V/GND trunk in 18AWG and keep only the PWM lead from the splitter.",
+    "offers": [
+      {"price_usd": 5.85, "condition": "new", "source": "avadirect (LP45TX4-18)", "url": "https://www.avadirect.com/LP45TX4-18-Sleeved-18-inch-4-pin-Molex-LP4-to-Five-5-x-4-pin-TX4-PWM-Fan/Product/11402573", "price_high_usd": 14.79},
+      {"price_usd": 14.79, "condition": "new", "source": "newegg.ca (EN Labs, 4x PWM w/ RPM feedback)", "url": "https://newegg.ca/black-en-labs-16-20-cable-splitters/p/1W7-004Z-00041"}
+    ]
+  },
+  {
+    "id": "cable-atx24pin-extension-30cm",
+    "category": "power-cable",
+    "name": "24-pin ATX extension cable, male to female, 30cm",
+    "specs": "Straight-through 24-pin ATX extension, 30cm / 12in, 18AWG typical",
+    "notes": "Added Dec 2026 for the gpu-extension software power switch: it sits between the extension PSU and the add2psu (which takes the PSU's whole 24-pin), and the relay's NC contact is spliced into its PS_ON wire (pin 16, green), so the PSU's own cable and the add2psu stay unmodified. Make sure the listing says male-to-female 24-pin; 24-to-20-pin adapters and 1-to-2 splitters look similar. PRICE: eBay OKGEAR 30cm $8.95 (381 sold), eBay 1ft $10.95 and $8.45 (other sellers), Newegg 30cm $8.99 (other listings $19.99-25.99, sleeved up to ~$47). Confidence medium - commodity part.",
+    "offers": [
+      {"price_usd": 8.95, "condition": "new", "source": "ebay (OKGEAR)", "url": "https://www.ebay.com/itm/232810743282", "price_high_usd": 10.95},
+      {"price_usd": 8.99, "condition": "new", "source": "newegg", "url": "https://www.newegg.com/p/pl?d=24+pin+atx+extension+cable+30cm"}
+    ]
+  },
+  {
     "id": "mount-plate-standoffs",
     "category": "mounting",
     "name": "Aluminium/acrylic mounting plate + M3 standoffs + rubber feet",
