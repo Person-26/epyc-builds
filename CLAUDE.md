@@ -5,9 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 A parts database and priced build configurations for used/workstation-tier EPYC-based
-compute builds, replacing freeform notes (`Dual EPYC.txt`, `GPU EPYC`). Scope is capped at
-roughly $10k per build; datacenter-class accelerators (A100/H100/MI210+) are deliberately
-excluded as out of budget. This is data + a small pricing script, not an application — there
+compute builds, replacing freeform notes (`Dual EPYC.txt`, `GPU EPYC`). The CPU workstation
+builds (dual-epyc, consumer-workstation) are capped at roughly $10k each; the gpu-extension
+self-hosting units are not capped - their count and cost scale with the model being hosted.
+Datacenter-class accelerators (A100/H100/MI210+) are deliberately excluded. This is data + a small pricing script, not an application — there
 is no build/lint/test suite.
 
 ## Structure
