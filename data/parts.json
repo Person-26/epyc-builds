@@ -696,9 +696,20 @@
     "category": "pcie-switch",
     "name": "PLX PEX8749 PCIe 3.0 switch card, x16 upstream to 4x SFF-8654 8i",
     "specs": "PCIe 3.0 x16 host slot -> 4x SlimSAS 8i downstream (jumper for x8x8x8x8). Some variants need SATA/6-pin auxiliary power.",
-    "notes": "Added Nov 2026 - host-side link card for one SXM2 baseboard (installs in the HOST, i.e. the dual-epyc H11DSI). Chosen over passive bifurcation, which across all 5 H11DSI slots can only reach 7 GPUs at x8. PRICE: card only $105 (eBay, 4 sold), $109.25, $119.88; bundles with cables $199.88-239.88. Confidence medium.",
+    "notes": "Added Nov 2026 - host-side link card for one SXM2 baseboard (installs in the HOST, i.e. the dual-epyc H11DSI). Since Dec 2026 an ALTERNATIVE, not the default: gpu-extension uses pcie-switch-pex88096-x16-10x8i (two units per slot, up to 10 units per host); this card is cheaper (~$105 vs ~$845) and gives each unit its own x16 uplink, so it is the better buy for setups that will never exceed 2 units, but caps the host at 5 units. Chosen over passive bifurcation, which across all 5 H11DSI slots can only reach 7 GPUs at x8. PRICE: card only $105 (eBay, 4 sold), $109.25, $119.88; bundles with cables $199.88-239.88. Confidence medium.",
     "offers": [
       {"price_usd": 105, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/sch/i.html?_nkw=PEX8749+SFF-8654", "price_high_usd": 120}
+    ]
+  },
+  {
+    "id": "pcie-switch-pex88096-x16-10x8i",
+    "category": "pcie-switch",
+    "name": "Broadcom PEX88096 PCIe 4.0 switch card, x16 upstream to 10x SFF-8654 8i",
+    "specs": "96-lane PCIe 4.0 switch: x16 host slot -> 10x SlimSAS 8i downstream, each x8 in 'x8 mode' (DIP-selectable on 'multimode' cards; 'x16 mode' pairs ports into 5x x16, which does NOT match one-cable-per-GPU SXM2 boards). Runs at Gen3 on the H11DSI and V100s. Feeds two 4-GPU SXM2 baseboards (8 ports), 2 ports spare. Auxiliary power input and cooling requirements unconfirmed - expect a 6-pin/SATA feed and ~25-35W of heat under the host's PCIe-zone fan.",
+    "notes": "Added Dec 2026 to let one host slot carry two gpu-extension units (no 8-port card exists; the PEX88096 10-port card is the smallest that fits two 4-GPU boards - the 6-port version, $450-500, covers only 1.5 boards). PRICE (asks, multi-source): eBay $844.53 and $898.99 (10x SFF-8654 8i, Gen4 x16, bundles with baseplates + 70cm cables); Kalea Informatique (FR) 429.90 EUR incl. VAT for the 10-port 'Multimode' card and 614.90 EUR for the 10-port 'MODE x8' card. US eBay price used as offers[0]; the EU retailer is markedly cheaper before shipping/import costs and worth checking. Confidence medium-low: only asks, no sold data; can't confirm from listings that every card is genuine PEX88096. Buy the x8-mode or multimode variant.",
+    "offers": [
+      {"price_usd": 844.53, "condition": "new", "source": "ebay", "url": "https://www.ebay.com/itm/128062880692", "price_high_usd": 899},
+      {"price_usd": 470, "condition": "new", "source": "kalea-informatique.com (429.90 EUR incl. VAT, approx USD, before shipping)", "url": "https://www.kalea-informatique.com/sff-8654-8i-pcie-4-0-en.htm", "price_high_usd": 680}
     ]
   },
   {
@@ -719,6 +730,16 @@
     "notes": "Added Nov 2026 to start each extension PSU together with the host. PRICE: Newegg $32.99 for a 2-pack (~$16.50 each), Walmart $12.26 (out of stock); confidence low-medium - commodity part, many rebrands.",
     "offers": [
       {"price_usd": 12, "condition": "new", "source": "newegg/walmart", "url": "https://www.newegg.com/p/pl?d=add2psu", "price_high_usd": 17}
+    ]
+  },
+  {
+    "id": "usb-relay-hid-4ch",
+    "category": "psu-accessory",
+    "name": "USB HID relay board, 4-channel, 5V (dcttech 'USBRelay4'-compatible)",
+    "specs": "4x SRD-05VDC-class relays with COM/NO/NC screw terminals, USB-powered, driverless HID; controlled on Linux by usbrelay (Debian/Ubuntu package) or crelay. Each channel is addressed as <serial>_<n>.",
+    "notes": "Added Dec 2026 as the software power switch for gpu-extension units: one channel's NC contact goes in series with the add2psu's PS_ON short, so an unpowered/unconfigured relay leaves the unit following the host (fail-safe), and energizing the channel turns the unit's PSU off. PRICE: Walmart 4-channel 5V USB HID listings at $12.25 (was $15.99) and $12.28; a 2-channel version at $8.90; Numato's branded 4-channel boards cost ~3x more. Confidence low-medium - commodity part, many rebrands; before buying, confirm the listing says HID / 'USBRelay' (works with usbrelay) rather than a CH340 serial-command board, which needs a different tool.",
+    "offers": [
+      {"price_usd": 12.25, "condition": "new", "source": "walmart", "url": "https://www.walmart.com/search?q=4+channel+usb+hid+relay+module", "price_high_usd": 16}
     ]
   },
   {

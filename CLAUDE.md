@@ -19,9 +19,12 @@ is no build/lint/test suite.
 - `builds/*.json` — build definitions. Each has `name`, `description`, `intent` (the build's
   target workload — cost-effectiveness is judged against a build's *own* intent, not against
   the other build), optional `integration_notes` (physical buildability: PCIe slot budget,
-  power delivery, circuit capacity), and `items` (`part_id` + `qty` + optional per-line
+  power delivery, circuit capacity), optional `model_sizing` (which models fit and how many
+  units are needed, used by gpu-extension), and `items` (`part_id` + `qty` + optional per-line
   `note`).
 - `scripts/price_build.py` — prices a build from the parts database.
+- `scripts/extension_power.sh` — software power switch for gpu-extension units (USB relay +
+  PCIe hot-remove/rescan); runs on the built host, not part of pricing.
 
 ## Commands
 
@@ -49,8 +52,8 @@ No build step, lint, or test suite — this is a data repo. Pure stdlib Python 3
   don't just overwrite the number silently.
 - **`integration_notes` in a build file are load-bearing, not decorative.** They encode
   physical-buildability constraints verified against real spec sheets/manuals: PCIe slot
-  counts (e.g. the H11DSI's 5 slots: 4 hang off CPU1, and the gpu-extension's two PLX host
-  cards occupy CPU1 Slots 2 and 4), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
+  counts (e.g. the H11DSI's 5 slots: 4 hang off CPU1, and each pair of gpu-extension units
+  shares one PEX88096 switch card in one slot, filling CPU1 Slot 2, then Slot 4, then the x8 slots), power delivery/connector budgets, actual vs. nameplate PSU draw, and circuit
   capacity against standard 15A/120V limits. When changing GPU/CPU/case line items, re-check
   whether these constraints still hold and update the notes.
 - **Passively-cooled datacenter GPUs (Tesla V100 etc.) require dedicated per-card cooling**

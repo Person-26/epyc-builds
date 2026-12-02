@@ -30,6 +30,10 @@ def main():
         print("Integration notes:")
         for note in build["integration_notes"]:
             print(f"  - {note}")
+    if "model_sizing" in build:
+        print("Model sizing:")
+        for note in build["model_sizing"]:
+            print(f"  - {note}")
     print()
     total = 0.0
     for item in build["items"]:
